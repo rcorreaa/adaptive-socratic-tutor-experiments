@@ -1,0 +1,29 @@
+[
+  {
+    "id": "4.7.8",
+    "difficulty": "easy",
+    "book_category": "E",
+    "book_pdf_page": 185,
+    "title": "Polytope inclusion via extreme points",
+    "statement": "Let P and Q be polytopes. If every extreme point of P is also an extreme point of Q, prove that P is contained in Q.",
+    "book_ref": "Tovey, Linear Optimization and Duality (2021), Chapter 4, Section 4.7, Exercise 8 (E)."
+  },
+  {
+    "id": "4.7.65",
+    "difficulty": "medium",
+    "book_category": "M",
+    "book_pdf_page": 191,
+    "title": "Sum of polyhedra",
+    "statement": "Prove that the Minkowski sum P + Q of two polyhedra is a polyhedron.",
+    "book_ref": "Tovey, Linear Optimization and Duality (2021), Chapter 4, Section 4.7, Exercise 65 (M)."
+  },
+  {
+    "id": "4.7.74",
+    "difficulty": "hard",
+    "book_category": "D",
+    "book_pdf_page": 192,
+    "title": "Nonemptiness and unboundedness",
+    "statement": "Let A be an n-by-n matrix, b in R^n, and P = {x in R^n : A x <= b}. Prove or disprove: if P is nonempty, then P is unbounded.",
+    "book_ref": "Tovey, Linear Optimization and Duality (2021), Chapter 4, Section 4.7, Exercise 74 (D)."
+  }
+]

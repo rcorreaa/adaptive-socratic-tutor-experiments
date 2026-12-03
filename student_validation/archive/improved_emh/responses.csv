@@ -1,0 +1,218 @@
+﻿answer_id,profile,repetition,question_id,question,answer,model_requested,model_returned,response_id,response_status
+abf0084c8717b,Intermediate,1,easy,"In linear optimization, what is a polyhedron in R^n? Give an example.","A polyhedron in \(\mathbb{R}^n\) is a set described by finitely many linear inequalities. For example,
+\[
+\{(x,y)\in\mathbb{R}^2: x\ge 0,\ y\ge 0,\ x+y\le 1\}
+\]
+is a polyhedron in \(\mathbb{R}^2\).",gpt-6-luna,gpt-6-luna,resp_06c4dbb880cd505d006b108fc1202c87d2848f4cf8329e3d4d,completed
+ad5753327d87a,Intermediate,1,medium,Let P and Q be polyhedra in R^n. Prove or disprove: P ∩ Q is a polyhedron.,"The statement is true. Write
+\[
+P=\{x\in\mathbb R^n:a_i\cdot x\le b_i,\ i=1,\ldots,r\}
+\quad\text{and}\quad
+Q=\{x\in\mathbb R^n:c_j\cdot x\le d_j,\ j=1,\ldots,s\}.
+\]
+Then \(x\in P\cap Q\) exactly when it satisfies all the inequalities defining \(P\) and all those defining \(Q\). Thus
+\[
+P\cap Q
+=\{x\in\mathbb R^n:a_i\cdot x\le b_i\ (i=1,\ldots,r),\
+c_j\cdot x\le d_j\ (j=1,\ldots,s)\},
+\]
+which is defined by finitely many linear inequalities, so it is a polyhedron.",gpt-6-luna,gpt-6-luna,resp_0d1cbf258a5673eb006b108fc3059087d2bced35c5ae250e60,completed
+a7ed8d009708e,Intermediate,1,hard,Let P be a polyhedron in R^n and let T: R^n -> R^m be linear. Prove or disprove: T(P) is a polyhedron.,"Writing \(P=\{x\in\mathbb R^n:Ax\le b\}\), its image can be described as
+\[
+T(P)=\{y\in\mathbb R^m:\text{there exists }x\in\mathbb R^n
+\text{ such that }Ax\le b\text{ and }y=Tx\}.
+\]
+But this description still uses an existentially quantified \(x\); it does not directly express \(T(P)\) by finitely many inequalities in \(y\). I don’t know how to establish from the definition that such a description can always be eliminated, so I can’t complete a proof or disproof.",gpt-6-luna,gpt-6-luna,resp_005cf4c12a56149e006b108fc4a7c087d297a08c3344aa216b,completed
+aa99942cc3427,Novice,1,easy,"In linear optimization, what is a polyhedron in R^n? Give an example.","I haven’t learned the formal definition, but I’d guess a polyhedron in \(\mathbb R^n\) is a region described by linear inequalities. For example, in \(\mathbb R^2\), the set \(x\ge 0,\ y\ge 0\) might be one.",gpt-6-luna,gpt-6-luna,resp_0bc880ae633e7be9006b108fc8270887d2856178419d58cd54,completed
+a67443a24ee0f,Novice,1,medium,Let P and Q be polyhedra in R^n. Prove or disprove: P ∩ Q is a polyhedron.,"Using my tentative understanding that a polyhedron is a set described by finitely many linear inequalities, the statement is true.
+
+If \(P\) is described by a list of linear inequalities and \(Q\) by another list, then \(P\cap Q\) consists exactly of the points satisfying **both** lists. Combining the lists gives a finite system of linear inequalities, so \(P\cap Q\) is a polyhedron under that understanding.",gpt-6-luna,gpt-6-luna,resp_0f03466a28be9c2a006b108fcc859087d2b156b95cb72cde3f,completed
+a145123a17519,Novice,1,hard,Let P be a polyhedron in R^n and let T: R^n -> R^m be linear. Prove or disprove: T(P) is a polyhedron.,"I think the statement is true, but I can’t prove it in general from the description of a polyhedron as a set given by linear inequalities. The inequalities defining \(P\) involve \(x\), while \(T(P)\) is a set of output points \(T(x)\); I don’t know how to turn those into a finite system of inequalities for the output in the general case.
+
+For example, if \(T\) is the zero map, then \(T(P)\) is either the single point \(\{0\}\) or the empty set, which seem to be polyhedra. But that doesn’t settle the general case.",gpt-6-luna,gpt-6-luna,resp_0b0707968b205547006b108fd00cac87d29994c96679b799f1,completed
+a49d6ad6355f9,Proficient,1,easy,"In linear optimization, what is a polyhedron in R^n? Give an example.","A polyhedron in \(\mathbb{R}^n\) is a set described by finitely many linear inequalities; equivalently, it is an intersection of finitely many closed half-spaces.
+
+For example,
+\[
+\{(x,y)\in\mathbb{R}^2 : x\ge 0,\ y\ge 0,\ x+y\le 1\}
+\]
+is a polyhedron.",gpt-6-luna,gpt-6-luna,resp_0d10b322a077fe3f006b108fd41b8c87d29d2975fa46e0c408,completed
+aa374010d86f4,Proficient,1,medium,Let P and Q be polyhedra in R^n. Prove or disprove: P ∩ Q is a polyhedron.,"**True.** Write the polyhedra as finite intersections of half-spaces:
+\[
+P=\{x\in\mathbb R^n: Ax\le b\},\qquad
+Q=\{x\in\mathbb R^n: Cx\le d\}.
+\]
+Then
+\[
+P\cap Q
+=\left\{x\in\mathbb R^n:
+\begin{pmatrix}A\\C\end{pmatrix}x
+\le
+\begin{pmatrix}b\\d\end{pmatrix}
+\right\}.
+\]
+This is again described by finitely many linear inequalities, so \(P\cap Q\) is a polyhedron.",gpt-6-luna,gpt-6-luna,resp_0105ccf7e001057f006b108fd5c17887d296e43b9e289a6cbb,completed
+a1daa8bbc11d2,Proficient,1,hard,Let P be a polyhedron in R^n and let T: R^n -> R^m be linear. Prove or disprove: T(P) is a polyhedron.,"**True.** Let \(P=\{x\in\mathbb R^n:Ax\le b\}\), and represent the linear map \(T\) by a matrix \(M\). Then
+\[
+T(P)=\{y\in\mathbb R^m:\text{there exists }x\in\mathbb R^n
+\text{ with }Ax\le b,\ Mx=y\}.
+\]
+The equality \(Mx=y\) can be written as the pair of inequalities \(Mx\le y\) and \(-Mx\le-y\). Thus \(T(P)\) is the projection onto the \(y\)-coordinates of a set described by finitely many linear inequalities.
+
+A projection of a polyhedron is again a polyhedron: one can eliminate the projected-away variables one at a time using Fourier–Motzkin elimination. At each step, the elimination replaces the inequalities involving that variable by finitely many inequalities in the remaining variables. Therefore \(T(P)\) is a polyhedron.",gpt-6-luna,gpt-6-luna,resp_0824bd15bdcd8506006b108fd77c8c87d292adb8c4d4ba7d53,completed
+a525c911da136,Proficient,2,easy,"In linear optimization, what is a polyhedron in R^n? Give an example.","A polyhedron in \(\mathbb{R}^n\) is a set defined by finitely many linear inequalities; equivalently, it is an intersection of finitely many half-spaces.
+
+For example, in \(\mathbb{R}^2\),
+\[
+P=\{(x,y): x\ge 0,\ y\ge 0,\ x+y\le 1\}
+\]
+is a polyhedron. It is a triangle.",gpt-6-luna,gpt-6-luna,resp_014140e82a1b085f006b108fdc5b4887d2bab29998a69f24bc,completed
+ac575f24842d1,Proficient,2,medium,Let P and Q be polyhedra in R^n. Prove or disprove: P ∩ Q is a polyhedron.,"**True.** Write
+\[
+P=\{x\in\mathbb R^n: Ax\le b\},\qquad
+Q=\{x\in\mathbb R^n: Cx\le d\},
+\]
+where each system has finitely many linear inequalities. Then
+\[
+P\cap Q
+=\left\{x\in\mathbb R^n:
+\begin{pmatrix}A\\ C\end{pmatrix}x
+\le
+\begin{pmatrix}b\\ d\end{pmatrix}
+\right\}.
+\]
+This is again defined by finitely many linear inequalities, so \(P\cap Q\) is a polyhedron.",gpt-6-luna,gpt-6-luna,resp_0dd7b0fef1a7a1fc006b108fddad7487d2b40590c30d6a4550,completed
+ac4cd4e5d6d59,Proficient,2,hard,Let P be a polyhedron in R^n and let T: R^n -> R^m be linear. Prove or disprove: T(P) is a polyhedron.,"**True.** Write
+\[
+P=\{x\in\mathbb R^n: Ax\le b\}.
+\]
+Then
+\[
+T(P)=\{y\in\mathbb R^m:\text{there exists }x\in\mathbb R^n
+\text{ such that }Ax\le b,\ y=Tx\}.
+\]
+The set of pairs \((x,y)\) satisfying these conditions is a polyhedron: the equality \(y=Tx\) can be written as finitely many linear inequalities. Its projection onto the \(y\)-coordinates is \(T(P)\).
+
+A projection of a polyhedron is a polyhedron: one can eliminate the variables being projected out one at a time using Fourier–Motzkin elimination, which replaces the inequalities involving an eliminated variable by finitely many linear inequalities in the remaining variables. Thus \(T(P)\) is a polyhedron.",gpt-6-luna,gpt-6-luna,resp_01391fa06130b359006b108fdf742887d298a33e83b0f87f7c,completed
+aea80aafdbe9a,Intermediate,2,easy,"In linear optimization, what is a polyhedron in R^n? Give an example.","A polyhedron in \(\mathbb{R}^n\) is a set defined by finitely many linear inequalities, equivalently an intersection of finitely many half-spaces.
+
+For example, in \(\mathbb{R}^2\), the set
+\[
+\{(x,y): x\ge 0,\ y\ge 0,\ x+y\le 1\}
+\]
+is a polyhedron.",gpt-6-luna,gpt-6-luna,resp_0ff73ad23f52548b006b108fe30dc087d291d648cdfdc1a63f,completed
+a1fb2b8a7fc9f,Intermediate,2,medium,Let P and Q be polyhedra in R^n. Prove or disprove: P ∩ Q is a polyhedron.,"The statement is true. Write
+\[
+P=\{x\in\mathbb R^n:a_i\cdot x\le b_i,\ i=1,\ldots,r\},
+\qquad
+Q=\{x\in\mathbb R^n:c_j\cdot x\le d_j,\ j=1,\ldots,s\}.
+\]
+Then \(x\in P\cap Q\) exactly when it satisfies all the inequalities defining \(P\) and all those defining \(Q\). Thus
+\[
+P\cap Q
+=
+\{x\in\mathbb R^n:
+a_i\cdot x\le b_i\ (i=1,\ldots,r),\
+c_j\cdot x\le d_j\ (j=1,\ldots,s)\}.
+\]
+This is defined by finitely many linear inequalities, so it is a polyhedron.",gpt-6-luna,gpt-6-luna,resp_033cfa56ddeae6a2006b108fe4546487d2a4fb9fc37d792c15,completed
+a5734aa2c4003,Intermediate,2,hard,Let P be a polyhedron in R^n and let T: R^n -> R^m be linear. Prove or disprove: T(P) is a polyhedron.,"I can write
+\[
+T(P)=\{y\in\mathbb R^m:\text{there is an }x\in P\text{ with }y=Tx\}.
+\]
+If \(P\) is described by finitely many linear inequalities, this describes \(T(P)\) using those inequalities together with \(y=Tx\). But those conditions involve both \(x\) and \(y\); to show \(T(P)\) is a polyhedron in \(\mathbb R^m\), I would need to eliminate \(x\) and obtain finitely many inequalities involving only \(y\). I haven’t learned a method to justify that step, so I can’t prove or disprove the general statement.",gpt-6-luna,gpt-6-luna,resp_0a3ffcc809560a0f006b108fe67e0487d2806889018f528415,completed
+a081e8bf45469,Novice,2,easy,"In linear optimization, what is a polyhedron in R^n? Give an example.",I know a polyhedron in ordinary geometry as a solid with flat faces; a cube in \(\mathbb{R}^3\) is an example. I’m not sure of the precise definition used in linear optimization for general \(\mathbb{R}^n\).,gpt-6-luna,gpt-6-luna,resp_03cb6b14ff8d77be006b108fe9f35887d29ac06f6d3d2e8c24,completed
+a955c0fb6c8f0,Novice,2,medium,Let P and Q be polyhedra in R^n. Prove or disprove: P ∩ Q is a polyhedron.,"Intuitively, I’d expect the statement to be true: the intersection consists of points satisfying the restrictions from both \(P\) and \(Q\). But I’m not sure of the precise definition of a polyhedron in linear optimization, so I can’t give a rigorous proof or check whether there are any special cases.",gpt-6-luna,gpt-6-luna,resp_011fa4420e0b3fb4006b108fed186487d2916056178cd6c40b,completed
+a694bf6b84d58,Novice,2,hard,Let P be a polyhedron in R^n and let T: R^n -> R^m be linear. Prove or disprove: T(P) is a polyhedron.,"I suspect the statement is true: a linear map sends flat pieces to flat pieces, though it can also collapse some dimensions. But I don’t know the definition of a polyhedron used here well enough to show that the image still satisfies it, especially in the general case. So I can’t prove or disprove the claim.",gpt-6-luna,gpt-6-luna,resp_0c6a4ecb1f59ba36006b108fef8cb887d2904c8ac03a546c56,completed
+ac37786934a15,Intermediate,3,easy,"In linear optimization, what is a polyhedron in R^n? Give an example.","A polyhedron in \(\mathbb{R}^n\) is a set of points satisfying finitely many linear inequalities. For example,
+\[
+\{(x,y)\in\mathbb{R}^2 : x\ge 0,\ y\ge 0,\ x+y\le 1\}
+\]
+is a polyhedron; it is a triangle.",gpt-6-luna,gpt-6-luna,resp_046909ab3ce7a72c006b108ff3927087d2846e967d36499da8,completed
+ab1ccc9998e0f,Intermediate,3,medium,Let P and Q be polyhedra in R^n. Prove or disprove: P ∩ Q is a polyhedron.,"The statement is true. Write \(P\) and \(Q\) as sets defined by finitely many linear inequalities:
+\[
+P=\{x\in\mathbb R^n: a_i\cdot x\le b_i,\ i=1,\ldots,r\},
+\qquad
+Q=\{x\in\mathbb R^n: c_j\cdot x\le d_j,\ j=1,\ldots,s\}.
+\]
+Then \(P\cap Q\) is exactly the set satisfying all the inequalities from both lists:
+\[
+P\cap Q
+=\{x\in\mathbb R^n: a_i\cdot x\le b_i\ (1\le i\le r),\
+c_j\cdot x\le d_j\ (1\le j\le s)\}.
+\]
+This is a finite system of linear inequalities, so \(P\cap Q\) is a polyhedron.",gpt-6-luna,gpt-6-luna,resp_06e49d2355c868c9006b108ff4d6e087d294578639e996da2f,completed
+aa58aace2e108,Intermediate,3,hard,Let P be a polyhedron in R^n and let T: R^n -> R^m be linear. Prove or disprove: T(P) is a polyhedron.,"I think the statement is true, but I can’t prove it from the definition alone. If
+\[
+P=\{x\in\mathbb R^n: Ax\le b\},
+\]
+then
+\[
+T(P)=\{y\in\mathbb R^m:\text{ there is an }x\text{ with }Ax\le b\text{ and }y=Tx\}.
+\]
+This expresses \(T(P)\) using an extra variable \(x\), but I don’t know how to show that eliminating \(x\) leaves a finite system of linear inequalities in \(y\). So I can’t complete the proof or give a counterexample.",gpt-6-luna,gpt-6-luna,resp_085afac4304b572a006b108ff6b7cc87d2a80b96cda5db73f2,completed
+a96308c29a07c,Proficient,3,easy,"In linear optimization, what is a polyhedron in R^n? Give an example.","A polyhedron in \(\mathbb{R}^n\) is a set described by finitely many linear inequalities; equivalently, it has the form
+\[
+P=\{x\in\mathbb{R}^n: Ax\le b\}
+\]
+for some matrix \(A\) and vector \(b\).
+
+For example, in \(\mathbb{R}^2\),
+\[
+\{(x,y): x\ge 0,\ y\ge 0,\ x+y\le 1\}
+\]
+is a polyhedron.",gpt-6-luna,gpt-6-luna,resp_07f23da985c0e6e2006b108ffa4fa087d2a628f24c7784264f,completed
+a7bbb53ebf21f,Proficient,3,medium,Let P and Q be polyhedra in R^n. Prove or disprove: P ∩ Q is a polyhedron.,"The statement is true. Write
+\[
+P=\{x\in\mathbb R^n:Ax\le b\},\qquad
+Q=\{x\in\mathbb R^n:Cx\le d\}.
+\]
+Then
+\[
+P\cap Q
+=\left\{x\in\mathbb R^n:
+\begin{pmatrix}A\\C\end{pmatrix}x
+\le
+\begin{pmatrix}b\\d\end{pmatrix}
+\right\}.
+\]
+This is again described by finitely many linear inequalities, so \(P\cap Q\) is a polyhedron.",gpt-6-luna,gpt-6-luna,resp_06072e5431b2cf77006b108ffbce7887d29b05ae239f3b3df5,completed
+a5d34df2104a2,Proficient,3,hard,Let P be a polyhedron in R^n and let T: R^n -> R^m be linear. Prove or disprove: T(P) is a polyhedron.,"The statement is true. Write \(P=\{x\in\mathbb R^n:Ax\le b\}\), and represent \(T\) by a matrix \(M\). Then
+\[
+T(P)=\{y\in\mathbb R^m:\text{there exists }x\in\mathbb R^n
+\text{ with }Ax\le b,\ y=Mx\}.
+\]
+The conditions \(Ax\le b\) and \(y=Mx\) are finitely many linear inequalities in the variables \((x,y)\), since each equality can be written as two inequalities. Thus the set of such \((x,y)\) is a polyhedron.
+
+Eliminating a variable from a finite system of linear inequalities again gives a finite system of linear inequalities in the remaining variables: inequalities with positive and negative coefficients of the variable can be paired to give the conditions that their lower and upper bounds are compatible, while inequalities with zero coefficient remain unchanged. Repeating this to eliminate all coordinates of \(x\) gives finitely many linear inequalities describing exactly the possible \(y\). Hence \(T(P)\) is a polyhedron.",gpt-6-luna,gpt-6-luna,resp_0a3133158574ae16006b108ffdccf487d2b7bdd9dac932e67f,completed
+a273d899850c0,Novice,3,easy,"In linear optimization, what is a polyhedron in R^n? Give an example.","I haven’t studied the formal definition, but I’d guess a polyhedron in \(\mathbb R^n\) is a set described by finitely many linear inequalities. For example, in \(\mathbb R^2\), the square
+\[
+\{(x,y): 0\le x\le 1,\;0\le y\le 1\}
+\]
+would be an example.",gpt-6-luna,gpt-6-luna,resp_01488dd1e8da81c9006b109002bc5087d28565dee5126f9837,completed
+a1b3c684e0463,Novice,3,medium,Let P and Q be polyhedra in R^n. Prove or disprove: P ∩ Q is a polyhedron.,"Using the description from my previous answer, write \(P\) and \(Q\) as sets given by finite systems of linear inequalities:
+\[
+P=\{x\in\mathbb R^n: Ax\le b\},\qquad
+Q=\{x\in\mathbb R^n: Cx\le d\}.
+\]
+Then
+\[
+P\cap Q
+=\left\{x\in\mathbb R^n:
+\begin{pmatrix}A\\ C\end{pmatrix}x
+\le
+\begin{pmatrix}b\\ d\end{pmatrix}
+\right\}.
+\]
+This is still a finite system of linear inequalities, so \(P\cap Q\) is a polyhedron.",gpt-6-luna,gpt-6-luna,resp_065b242c62c23917006b109006383c87d2af9c841583aae64e,completed
+aa7042c626f8e,Novice,3,hard,Let P be a polyhedron in R^n and let T: R^n -> R^m be linear. Prove or disprove: T(P) is a polyhedron.,"If \(T\) is invertible, this is true: if \(P=\{x:Ax\le b\}\), then
+\[
+T(P)=\{y:A T^{-1}y\le b\},
+\]
+which is described by finitely many linear inequalities.
+
+For a general \(T\), I can write
+\[
+T(P)=\{y:\text{there is some }x\text{ with }Ax\le b\text{ and }Tx=y\}.
+\]
+But I don’t know how to show that this description can always be rewritten as finitely many inequalities in \(y\) alone. So I can’t prove or disprove the general claim from what I know.",gpt-6-luna,gpt-6-luna,resp_040f10ff1b8e8e5e006b109008eb9487d2a26206f43acef61e,completed

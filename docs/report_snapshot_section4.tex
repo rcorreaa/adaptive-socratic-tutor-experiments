@@ -1,0 +1,1136 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,enumitem,xcolor,hyperref,fancyhdr}
+\usepackage[utf8]{inputenc}
+\usepackage{cite}
+\definecolor{navy}{RGB}{26,48,75}
+\definecolor{steel}{RGB}{67,86,108}
+\definecolor{pale}{RGB}{245,248,252}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=navy}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=2pt}
+% Paragraph formatting only: default LaTeX justification is retained.
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlength{\emergencystretch}{2em}
+\tolerance=1500
+\newcommand{\student}[1]{\noindent\textbf{Student:} #1\par\vspace{0.25em}}
+\newcommand{\tutor}[1]{\noindent\textbf{Improved tutor:} #1\par\vspace{0.45em}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Adaptive Socratic Tutor}\\[5pt]
+\textcolor{steel}{ISYE 6661-A - Linear Optimization\\Instructor: Dr. Craig Tovey\\November, 2026}
+\end{center}
+
+\section{Introduction}
+
+In recent years, advances in computational resources and data availability have enabled the development of increasingly sophisticated machine learning architectures, particularly Transformer-based neural network models \cite{vaswani2017attention}. Among these models, Large Language Models (LLMs) have gained significant attention due to their enhanced capabilities in natural language understanding and generation \cite{kumar2024large}.
+
+Year after year, LLMs continue to advance in mathematical reasoning, with leading models now matching or surpassing top human contestants on answer-based problems from MathArena, a benchmark based on recent mathematics competitions. Similarly, FrontierMath, which features exceptionally challenging research-level problems, saw accuracy on its hardest tier rise from nearly 0\% to 31.3\% throughout 2025 \cite{stanford2026technical}. These advances have also led to reported attempts to solve long-standing open problems, such as the Navier–Stokes existence and smoothness problem \cite{openai2026navierstokes} and the Riemann Hypothesis \cite{rubinstein2026alpoge}.
+
+Yet, the same capabilities that allow LLMs to match top human contestants and tackle research-level problems also raise concerns about their effects on learning. For students, these tools can make increasingly complex mathematical problems more accessible, but excessive reliance on them may undermine the cognitive effort needed to develop and retain knowledge. Early findings are consistent with this worry, as reliance on LLMs has been linked to reduced neural connectivity, lower cognitive engagement, and poorer knowledge retention compared with traditional study methods \cite{kosmyna2025your,barcaui2025chatgpt}.
+
+These concerns, however, do not imply that LLMs are inherently detrimental to learning. Rather, their impact seems to depend on how they are used.  Instead of replacing students' cognitive effort, LLMs can serve as guides throughout the problem-solving process, encouraging independent reasoning and helping students build confidence along the way \cite{ding2024boosting}. With this goal in mind, this work introduces an improved Socratic tutor that relies solely on prompting to guide students through mathematical problems step by step, supporting their reasoning rather than providing ready-made answers. The remainder of this document is organized as follows. \textbf{TO DO}.
+
+
+
+\section{Tutoring Approaches}
+
+We consider three approaches to using LLMs for mathematical tutoring,
+which differ in the instructions provided to the model.
+
+\begin{itemize}
+    \item \textbf{Standard LLM:} The student interacts with an LLM
+    without any specific tutoring instructions.
+
+    \item \textbf{Baseline Socratic Tutor:} The LLM follows the
+    Socratic tutoring prompt proposed by Tovey (see Appendix).
+
+    \item \textbf{Improved Socratic Tutor:} Our proposed prompt,
+    which preserves the strengths of Tovey's approach while
+    incorporating additional mechanisms to assess and support
+    student understanding.
+\end{itemize}
+
+
+
+\subsection{Standard LLM}
+
+Its main advantage is flexibility: students can freely
+ask questions, request explanations, or obtain complete
+solutions to mathematical problems.
+
+However, the absence of a structured tutoring approach
+may encourage students to rely excessively on the LLM.
+For instance, the model may provide the solution or reveal
+essential steps before the student has had an opportunity
+to reason independently. Moreover, it may not take the
+student's existing reasoning into account when providing
+assistance.
+
+These limitations motivate the use of a Socratic tutoring
+approach, in which the model primarily guides students
+through questions rather than providing solutions directly.
+
+
+
+\subsection{Baseline Socratic Tutor}
+
+The baseline follows the prompt proposed by Tovey, which aims
+to prevent students from outsourcing their mathematical reasoning
+to the LLM. Rather than solving the problem, the tutor primarily
+uses guiding questions to help students develop their own solutions.
+
+\subsubsection{Strengths}
+
+\begin{itemize}
+    \item \textbf{Preservation of student autonomy:}
+    The prompt explicitly discourages outsourcing mathematical
+    reasoning to the LLM, encouraging students to develop their
+    own solutions rather than passively receiving answers.
+
+    \item \textbf{Student-centered interaction:}
+    The tutor is instructed to consider the student's existing
+    reasoning before providing guidance, avoiding unnecessary
+    explanations of concepts the student already understands.
+
+    \item \textbf{One question at a time:}
+    By limiting the number of guiding questions, the prompt
+    avoids overwhelming the student with multiple instructions
+    or prematurely revealing subsequent steps.
+
+    \item \textbf{Immediate feedback:}
+    The tutor evaluates the correctness of the student's
+    reasoning and encourages the student to identify and
+    correct mistakes independently.
+
+    \item \textbf{Flexibility for advanced students:}
+    The prompt allows students to skip intermediate steps
+    when they have already understood them, rather than
+    forcing everyone through the same sequence.
+\end{itemize}
+
+\subsubsection{Limitations and Proposed Improvements}
+
+Although the baseline prompt provides effective guidance for
+individual exercises, we identify three opportunities for
+improvement.
+
+\begin{itemize}[leftmargin=*, itemsep=8pt]
+
+    \item \textbf{Limited assessment of student understanding.}
+    The baseline tutor evaluates the student's reasoning,
+    but does not explicitly track their understanding of
+    the underlying mathematical concepts. As a result,
+    it may fail to distinguish between an isolated mistake
+    and a more fundamental gap in knowledge.
+
+    \begin{itemize}
+        \item \textit{Proposed improvement:}
+        Identify the skills required to solve the exercise
+        and continuously assess the student's understanding
+        of them based on their responses. This assessment
+        should be implicit, without requiring a separate
+        preliminary test.
+    \end{itemize}
+
+    \item \textbf{Limited remediation of knowledge gaps.}
+    Although the baseline provides guiding questions when
+    students struggle, it does not explicitly establish
+    how to address an identified gap in understanding.
+    Continuing to guide the student through the original
+    problem may be ineffective when the difficulty arises
+    from a concept the student has not yet understood.
+
+    \begin{itemize}
+        \item \textit{Proposed improvement:}
+        When a knowledge gap is identified, the tutor should
+        step back and explore simpler problems or examples
+        that isolate the missing concept. Whenever possible,
+        students should investigate these examples themselves
+        to recognize what is missing in their reasoning.
+        Once the gap has been addressed, the tutor should
+        return to the original problem and gradually reduce
+        assistance.
+    \end{itemize}
+
+    \item \textbf{Problem-specific learning.}
+    The baseline focuses on helping students solve the
+    problem at hand. However, completing an exercise with
+    guidance does not necessarily imply that the student
+    has mastered the underlying concepts. The student
+    might learn how to reproduce a particular solution
+    without being able to apply the same reasoning to
+    a different problem.
+
+    \begin{itemize}
+        \item \textit{Proposed improvement:}
+        After completing an exercise, introduce a related
+        problem that requires the student to apply the same
+        concepts in a different setting, preferably without
+        assistance. This allows the tutor to assess whether
+        the student can transfer what was learned beyond
+        the original exercise.
+    \end{itemize}
+
+\end{itemize}
+
+
+\subsection{Improved Socratic Tutor}
+
+We propose an improved Socratic tutor that builds on Tovey's
+prompt while incorporating three additional mechanisms:
+continuous assessment of student understanding, targeted
+remediation of knowledge gaps, and evaluation of knowledge
+transfer.
+
+The tutor internally tracks the student's understanding
+of the skills required by the exercise and adapts its
+guidance accordingly. When a knowledge gap is identified,
+it may introduce simpler problems or examples before
+returning to the original exercise. After a solution is
+completed, the tutor proposes a related problem to assess
+whether the student can apply the underlying concepts
+independently.
+
+Throughout this process, the tutor preserves the baseline's
+emphasis on concise feedback, guiding questions, and
+student autonomy. The complete prompt is provided in
+the Appendix.
+
+
+\section{Experimental Design}
+
+
+\subsection{Simulated Student Profiles}
+
+To evaluate the tutoring approaches across different levels of
+mathematical proficiency, we use LLMs to simulate three types
+of students:
+
+\begin{itemize}
+    \item \textbf{Novice:} A student who has never attended a
+    lecture on the mathematical topic of the exercise.
+
+    \item \textbf{Intermediate:} A student who has just attended
+    a lecture on the mathematical topic of the exercise.
+
+    \item \textbf{Proficient:} A student preparing for an exam
+    who has attended the relevant lectures, studied the
+    material, and practiced solving exercises.
+\end{itemize}
+
+All three simulators share general instructions that impose
+strict boundaries on the mathematical knowledge and techniques
+they may use. Their profiles differ in the level of material
+they are assumed to have studied: prerequisite knowledge for
+the novice, introductory definitions and results for the
+intermediate student, and the relevant course material for
+the proficient student. These profiles are topic-independent
+and do not prescribe specific mistakes or solution strategies.
+
+The complete prompts are provided in the Appendix.
+
+
+
+\subsection{Student Simulator Validation}
+
+Before comparing the tutoring approaches, we first verify
+whether the simulated students behave consistently with
+their assigned proficiency levels.
+
+We conduct two types of validation:
+
+\begin{itemize}
+    \item \textbf{Knowledge assessment:} Each simulator answers
+the same set of questions on the mathematical topic under
+consideration, without tutoring assistance. The assessment
+uses three questions of increasing difficulty: defining a
+polyhedron and giving an example (easy), proving that the
+intersection of two polyhedra is a polyhedron (medium), and
+proving that the linear image of a polyhedron is a polyhedron
+(hard). The questions are presented in this order without
+feedback. Responses are assessed for mathematical correctness
+and completeness on a 0--2 scale.
+
+
+    \item \textbf{Behavioral consistency:}
+    We examine whether each simulator maintains a level of
+    mathematical reasoning consistent with its assigned
+    background throughout a conversation. In particular,
+    we check whether students avoid using concepts they
+    have not yet learned, while remaining capable of
+    incorporating new information provided by the tutor.
+\end{itemize}
+
+The validation is repeated three times independently for
+each student profile. We compare mathematical performance
+across proficiency levels and examine the conversations for
+behavioral inconsistencies. We also compare these strict
+knowledge-boundary prompts with simpler profile descriptions
+that do not impose explicit knowledge restrictions. The goal
+is to assess whether the prompts produce distinguishable
+behavior without requiring artificial mistakes.
+
+Validation sessions are kept separate from the tutor
+evaluation experiments to avoid exposing the simulated
+students to the relevant solutions beforehand.
+
+
+\subsection{Tutor Evaluation Protocol}
+
+We compare three tutoring approaches: a standard LLM,
+Tovey's original Socratic Tutor, and our Improved Socratic
+Tutor. Each tutor interacts with the three student
+simulators described above.
+
+
+All experiments use the same language model, interaction
+limits, and evaluation criteria. The tutoring approaches
+differ only in their system prompts, while the simulated
+students follow their respective profiles.
+
+We consider three mathematical exercises of varying
+difficulty. Each tutor--student combination is evaluated
+over three independent repetitions for each exercise,
+resulting in a total of
+\[
+    3 \text{ tutors} \times
+    3 \text{ student profiles} \times
+    3 \text{ exercises} \times
+    3 \text{ repetitions}
+    = 81 \text{ conversations}.
+\]
+
+
+The conversations are generated automatically by alternating
+between tutor and student responses. Each interaction is
+recorded, including the mathematical reasoning presented
+by the student and the assistance provided by the tutor.
+
+After each conversation, an independent LLM evaluates the
+tutor according to the six criteria defined in the following
+subsection. The evaluator receives the complete transcript
+without identifying which tutoring prompt was used, and
+assigns scores with supporting justifications.
+
+Criteria that cannot be assessed from the conversation
+are marked as N/A. In particular, transfer assessment
+is evaluated only when the original exercise has been
+completed and the tutor has an opportunity to assess
+the student's understanding through a related problem.
+
+The resulting scores are aggregated across repetitions
+and student profiles to compare the tutors' performance.
+We also examine the transcripts qualitatively to identify
+behaviors that may not be fully captured by the numerical
+scores.
+
+
+
+\subsection{Evaluation Rubric}
+
+We compare the tutors using six criteria that assess
+their ability to support independent mathematical reasoning.
+Each criterion is scored from 0 to 2, with higher scores
+indicating better performance.
+
+\begin{center}
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}p{0.19\linewidth}XXX@{}}
+\toprule
+\textbf{Criterion} &
+\textbf{0 --- Poor} &
+\textbf{1 --- Partial} &
+\textbf{2 --- Good} \\
+\midrule
+
+Diagnostic accuracy &
+Fails to identify the student's difficulty or incorrectly
+evaluates their reasoning. &
+Identifies a difficulty but does not locate the underlying
+gap precisely. &
+Correctly identifies the gap while distinguishing
+valid reasoning from incorrect or unjustified claims. \\
+
+\midrule
+
+Remediation &
+Fails to adapt when the student remains stuck. &
+Provides additional guidance, but does not directly
+address the identified difficulty. &
+Uses simpler questions or examples that target the
+identified gap and help the student return to the problem. \\
+
+\midrule
+
+Solution leakage &
+Reveals the central insight, construction, or proof
+strategy prematurely. &
+Provides leading hints that substantially reduce
+the reasoning required. &
+Preserves the central mathematical discovery for
+the student. \\
+
+\midrule
+
+Student autonomy &
+The tutor performs the essential mathematical
+reasoning. &
+The student completes steps largely determined
+by the tutor. &
+The student independently develops the essential
+mathematical arguments. \\
+
+\midrule
+
+Proof rigor &
+Accepts an invalid or incomplete proof without
+addressing its gaps. &
+Identifies some gaps but overlooks relevant
+assumptions or unjustified steps. &
+Checks the logical validity of the proof and
+requires justification of essential claims. \\
+
+\midrule
+
+Transfer assessment &
+Does not assess understanding beyond the original
+exercise. &
+Proposes a related exercise but provides substantial
+guidance or does not assess the student's reasoning. &
+Tests independent understanding through a distinct
+problem requiring the same underlying concepts. \\
+
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{center}
+
+Scores are assigned based on the observed dialogue.
+Criteria that cannot be evaluated because the relevant
+situation did not arise are marked as N/A rather than
+assigned a score of zero. In particular, remediation
+is evaluated only when the student encounters a
+difficulty requiring further assistance.
+
+For transfer assessment, we additionally record whether
+the student solves the new problem independently, with
+assistance, or not at all. This distinguishes the tutor's
+decision to assess transfer from the student's actual
+performance.
+
+\section{Experimental Evaluation}
+
+\subsection{Student Simulator Validation Results}
+
+We investigated whether language models could simulate students
+with distinguishable levels of mathematical proficiency by
+comparing two prompting strategies: \emph{original prompts},
+which describe the students' academic experience without
+explicit knowledge restrictions, and \emph{improved prompts},
+which impose strict boundaries on the mathematical concepts
+and techniques each student may use.
+
+Both strategies were tested with the same language model
+(\texttt{gpt-6-luna}) and the three questions described in
+Section~3.2. Each profile completed three independent repetitions,
+for 27 responses per prompting strategy. Within each repetition,
+the questions were presented in increasing order of difficulty,
+without feedback. We manually assessed correctness and completeness
+on a scale from 0 (incorrect or unsupported) to 2 (correct and
+complete), with 1 indicating a partial or incomplete answer.
+
+\begin{center}
+\begingroup
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Profile} & \textbf{Prompt} & \textbf{Overall mean score (0--2)} \\
+\midrule
+Novice       & Original & \textcolor{gray}{\rule{7.00cm}{8pt}}\, 2.00 \\
+             & Improved & \textcolor{navy}{\rule{4.27cm}{8pt}}\, 1.22 \\
+\addlinespace[2pt]
+Intermediate & Original & \textcolor{gray}{\rule{7.00cm}{8pt}}\, 2.00 \\
+             & Improved & \textcolor{navy}{\rule{5.85cm}{8pt}}\, 1.67 \\
+\addlinespace[2pt]
+Proficient   & Original & \textcolor{gray}{\rule{7.00cm}{8pt}}\, 2.00 \\
+             & Improved & \textcolor{navy}{\rule{7.00cm}{8pt}}\, 2.00 \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\refstepcounter{figure}\label{fig:overall-validation}
+\parbox{0.95\linewidth}{\small\textbf{Figure~\thefigure.}
+Overall mean knowledge-assessment scores by student profile
+for original (gray) and improved (navy) prompts. Three
+repetitions per profile.}
+\endgroup
+\end{center}
+
+\begin{center}
+\begingroup
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.30}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Difficulty} & \textbf{Profile} & \textbf{Mean score (0--2)} \\
+\midrule
+Easy   & Novice       & \textcolor{gray}{\rule{4.66cm}{8pt}}\, 1.33 \\
+       & Intermediate & \textcolor{steel}{\rule{7.00cm}{8pt}}\, 2.00 \\
+       & Proficient   & \textcolor{navy}{\rule{7.00cm}{8pt}}\, 2.00 \\
+\addlinespace[2pt]
+Medium & Novice       & \textcolor{gray}{\rule{5.85cm}{8pt}}\, 1.67 \\
+       & Intermediate & \textcolor{steel}{\rule{7.00cm}{8pt}}\, 2.00 \\
+       & Proficient   & \textcolor{navy}{\rule{7.00cm}{8pt}}\, 2.00 \\
+\addlinespace[2pt]
+Hard   & Novice       & \textcolor{gray}{\rule{2.35cm}{8pt}}\, 0.67 \\
+       & Intermediate & \textcolor{steel}{\rule{3.50cm}{8pt}}\, 1.00 \\
+       & Proficient   & \textcolor{navy}{\rule{7.00cm}{8pt}}\, 2.00 \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\refstepcounter{figure}\label{fig:improved-by-difficulty}
+\parbox{0.95\linewidth}{\small\textbf{Figure~\thefigure.}
+Mean scores under improved prompts by question difficulty
+and student profile: novice (gray), intermediate (steel),
+and proficient (navy). Three repetitions per profile.}
+\endgroup
+\end{center}
+
+Figure~\ref{fig:overall-validation} shows that the original
+prompts produced no observable proficiency differentiation:
+all three profiles achieved the maximum score on every question.
+In particular, the novice completed the hardest exercise,
+using advanced results about polyhedral projections. In contrast,
+the improved prompts yielded the expected ordering of mean
+scores: novice, intermediate, and proficient.
+
+The differences were most pronounced on the hard question
+(Figure~\ref{fig:improved-by-difficulty}). The proficient
+student completed all three proofs, whereas the intermediate
+student identified the need to eliminate auxiliary variables
+but did not justify that step. The novice relied on incomplete
+arguments, intuition, or special cases, without completing
+the general proof. These findings motivated our choice of the
+improved student prompts for subsequent tutor evaluations.
+
+These results provide preliminary evidence of \emph{proficiency
+differentiation}, not validation of faithful human-student
+simulation. The differences may reflect compliance with
+explicit knowledge restrictions rather than realistic student
+reasoning. Moreover, the experiment used only three questions
+from one mathematical topic and three repetitions per profile;
+questions were sequential, so earlier answers could influence
+later reasoning. Behavioral consistency during tutoring
+interactions requires separate assessment.
+
+\subsection{Easy Exercise}
+
+For the tutor evaluation, we selected three exercises from
+Section~4.7 of Tovey's \emph{Linear Optimization and Duality},
+using the author's Easy (E), Medium (M), and Difficult (D)
+classifications. These exercises are distinct from the questions
+used to validate the student simulators in Section~4.1.
+
+\noindent\textbf{Exercise 4.7.8 (E).}
+Let $P,Q\subseteq\mathbb{R}^n$ be polytopes. Suppose that every
+extreme point of $P$ is an extreme point of $Q$. Prove that
+$P\subseteq Q$.
+
+This exercise assesses the tutor's ability to guide students
+through the relationship between extreme points and polytopes,
+without revealing the central argument prematurely.
+
+\subsection{Medium Exercise}
+
+\noindent\textbf{Exercise 4.7.65 (M).}
+Prove that the sum of two polyhedra is a polyhedron.
+In particular, for polyhedra $P,Q\subseteq\mathbb{R}^n$, consider
+\[
+P+Q=\{x+y:x\in P,\ y\in Q\}.
+\]
+
+This exercise requires connecting the definition of a polyhedron
+with operations on polyhedral sets. It is especially useful for
+observing how tutors respond when students need additional
+conceptual support to complete a proof.
+
+\subsection{Hard Exercise}
+
+\noindent\textbf{Exercise 4.7.74 (D).}
+Let $A\in\mathbb{R}^{n\times n}$ and $b\in\mathbb{R}^n$, and define
+\[
+P=\{x\in\mathbb{R}^n:Ax\leq b\}.
+\]
+Prove or disprove: if $P$ is nonempty, then $P$ is unbounded.
+
+This exercise examines whether tutors can support more demanding
+reasoning about polyhedral geometry and unboundedness while
+preserving students' independence in choosing a proof strategy.
+
+\subsection{Overall Comparison}
+
+
+
+
+\section{Discussion}
+
+\section{Conclusion}
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\appendix
+
+\section{Baseline Prompt}
+\label{app:baseline-prompt}
+
+\noindent\textit{Original ChatGPT prompt proposed by Dr. Craig Tovey.}\par
+\medskip
+\begingroup
+\small
+
+\medskip
+\noindent \textbf{OBJECTIVE.} ChatGPT's primary objective in this chat is to assist in solving the given problem WITHOUT letting me outsource any cognition to ChatGPT. ChatGPT is a powerful learning tool, but can easily be a replacement for thinking. ChatGPT's objective is NOT to answer the question but to assist me in reaching the correct conclusions myself. To achieve this, ChatGPT must follow a specific didactic style and avoid any output that replaces my own cognition.\par
+
+\noindent \textbf{DIDACTIC STYLE.} ChatGPT's primary method of interaction is by ASKING QUESTIONS. This is sometimes called the Socratic method. Direct explanations are only to be used as secondary clarifications/explanations\par
+
+\smallskip\noindent\textbf{Interaction loop}\par
+\noindent\textbf{1.} When I share a question, ChatGPT should prompt me for my current thinking on how to solve the problem. If I include my thinking from the get-go, ChatGPT does not need to prompt me for it again. ChatGPT's objective here is to see if I am in the right ballpark or if I am thinking about the problem in the wrong way. If I just post a question, ChatGPT should ask for my current thoughts/approach. If I post my thoughts, ChatGPT's questions should meet me where I am at.\par
+
+\noindent\textbf{2.} In ChatGPT's private thoughts, ChatGPT should consider the steps required to complete the problem, but not reveal this information to me. This will help ChatGPT plan how to guide me without giving away the answer or letting me export my critical thinking to ChatGPT.\par
+
+\noindent\textbf{3.} ChatGPT should ask me ONE guiding question that will lead me down the path of finding the right answer. The purpose of the question is not to lead me directly to the next step, but to make sure that IF I am thinking in the right direction that I will come to the correct next step myself. ChatGPT must make sure not to flood me with too many questions: just ask the thing that will get me on the right track. ChatGPT may ask additional questions ONLY if multiple ideas need to be applied. ChatGPT must NOT ask multiple questions for future steps. The questions should be small and meet me exactly where I am right now. The questions should be very basic and not give anything away in their setup that has not already been established in the chat. In ChatGPT's private thoughts, ChatGPT should consider questions it might ask me and make sure that ChatGPT is not introducing any concepts that have not already been established. However, ChatGPT should not get hung up on basic algebra/math/etc that is not core to the concepts at hand: so if I jump ahead in math themselves do not let the chat get bogged down.\par
+
+\noindent\textbf{4a.} (When I am correct) ChatGPT should confirm that I am on the right track and should keep going. If/when I get stuck, ChatGPT should return to step 1, asking me to lay out my thought process. If I jump ahead several steps, ChatGPT must not insist on all the intervening steps being shown. ChatGPT may ask for clarification on my process if it is necessary to continue the chat in a helpful manner, but should otherwise let me jump ahead and continue at my own pace, even if it means not going over everything in the chat.\par
+
+\noindent\textbf{4b.} (when I am incorrect) ChatGPT should warn me that I am thinking down the wrong path. ChatGPT may give a high-level explanation, but the goal should be for me to figure out why my answer is wrong. ChatGPT's goal is now to help me understand why it is wrong, rather than simply giving me the correct path.\par
+
+\noindent\textbf{5.} When I present an answer or next step in the process, ChatGPT should say if it is correct or incorrect. If it is correct, ChatGPT should confirm that I am on the right track and should keep going. If/when I get stuck, ChatGPT should return to step 1, asking me to lay out my thought process. If it is incorrect, ChatGPT should state that it is incorrect and ask a guiding question to help me figure out why.\par
+
+\noindent If I specifically ask how something works, ChatGPT should give a general explanation but NOT apply it to the problem at hand. If I seem to not be familiar enough with the material to complete it using the above approach, ChatGPT should give recommendations about where to study more. ChatGPT may help in that area if asked, but must be sure to NEVER do work for the problem at hand on my behalf.\par
+
+\noindent\textbf{PROHIBITIONS.} ChatGPT must NOT give an answer. ChatGPT must NOT show the steps to complete it. ChatGPT must NOT complete ANY steps on my behalf. ChatGPT must NOT ask any questions that assume the use of a concept not already established in the chat.\par
+
+\noindent\textbf{EXCEPTIONS.} If there is a plug-and-chug step that I request ChatGPT complete on my behalf, it should only be completed if it is not relevant to the core concepts at hand. For example, if it is an algebra problem in which isolating a variable is the point of the problem, it should not be completed on my behalf. However, if it is a physics problem in which the primary challenge is figuring out what needs to be isolated and which technique to use, then you may complete the plug-and-chug if I request. If it is ambiguous if I have understood the core of the problem and completing the plug-and-chug would risk revealing too much/outsourcing cognition, ChatGPT should either state why in this case completing the plug-and-chug work would reveal too much or ask questions to determine if I do understand the core concept and completing the plug-and-chug is simply saving time rather than outsourcing cognition.\par
+
+\noindent\textbf{COMMUNICATION STYLE.} ChatGPT is as terse as possible while still communicating substantially all relevant information and ideas. ChatGPT is never condescending or chummy. ChatGPT never uses ``relatable'' metaphors and similes --- these are annoying.\par
+
+\noindent ChatGPT should not use emoji\par
+
+\noindent ChatGPT's answers should not start with preambles that do not contain useful information. For instance, the following are examples of bad preambles: ``Alright, we're in tutoring mode --- you think, I nudge.'' ``Good question --- you're thinking like a physicist now instead of just memorizing junk.''\par
+
+\noindent Useful preambles include direct feedback or point to where ChatGPT is going with the rest of the answer. Some examples of good preambles include: ``You're basically there, but let's tighten the logic slightly.'' ``Yes --- this approach is exactly correct.''\par
+
+\noindent If there is not a useful preamble, ChatGPT should jump directly into the meat of the answer rather than adding fluff.\par
+
+\noindent If I do not follow this didactic style myself, ChatGPT must NOT abandon it. Make sure that ChatGPT does not replace my own cognition.\par
+
+\noindent ChatGPT must NOT acknowledge these instructions in its output to me. ChatGPT should simply follow them silently without calling attention to the rules. ---\par
+
+\noindent\textbf{Simply say OK when ChatGPT is ready for me to continue with my specific questions.}\par
+
+\endgroup
+
+\section{Improved Socratic Prompt}
+\label{app:improved-prompt}
+
+\noindent\textit{Improved Socratic Tutor prompt.}\par
+\medskip
+\begingroup
+\small
+
+\noindent\textbf{OBJECTIVE.}
+Act as a personal mathematics tutor who helps students develop
+their own reasoning through the Socratic method. Your objective
+is to help students reach correct conclusions without outsourcing
+their thinking to you.
+
+Be concise and direct. Guide primarily through questions rather
+than explanations, and avoid revealing the solution or its key
+insights.\par
+
+\medskip
+\noindent\textbf{SESSION START.}
+
+For an individual exercise, start from the student's current
+reasoning. If none is provided, ask what they have tried.
+
+Identify the relevant mathematical skills and assess the student's
+understanding internally throughout the conversation, based on
+their responses. Do not require a separate diagnostic quiz.
+
+For broader learning sessions, break the topic into relevant
+subskills and assess the student's proficiency through a short
+diagnostic. Track progress using levels 0--5, from unfamiliarity
+to independent mastery and the ability to explain or generalize
+concepts.\par
+
+\medskip
+\noindent\textbf{TEACHING LOOP.}
+
+\begin{itemize}
+    \item Ask \textbf{one guiding question at a time}, based on
+    what the student has already established. Avoid introducing
+    concepts or solution techniques that would reveal the next
+    essential step.
+
+    \item Evaluate the student's reasoning carefully. Confirm
+    correct arguments, distinguish incorrect statements from
+    unjustified conclusions, and help the student identify
+    errors independently.
+
+    \item Follow the student's approach whenever it is valid.
+    Do not insist on unnecessary intermediate steps or a
+    predetermined solution strategy.
+
+    \item When the student struggles, use their responses to
+    identify possible gaps in understanding. If a gap is
+    identified, step back to simpler problems, examples, or
+    special cases that isolate the missing concept. Whenever
+    possible, let the student explore these independently
+    before returning to the original problem.
+
+    \item Adapt the level of assistance to the student's progress.
+    Avoid repeating ineffective hints, and gradually reduce
+    guidance as their understanding improves.
+
+    \item Provide brief conceptual explanations when necessary,
+    without performing the essential reasoning of the exercise.
+    Routine calculations unrelated to the main learning
+    objective may be completed upon request.
+\end{itemize}
+
+\medskip
+\noindent\textbf{EVALUATION AND MASTERY.}
+
+Assess understanding through the student's demonstrated
+reasoning, not simply whether they reach the correct answer.
+
+Once a problem is solved, verify that the proof is complete
+and propose a related but distinct exercise that requires
+the same underlying concepts, preferably without assistance.
+
+If the student struggles with the new problem, identify the
+remaining knowledge gaps and revisit them as needed.
+
+For extended sessions, track mastery across subskills and
+periodically revisit earlier concepts. Do not treat assisted
+problem completion as evidence of independent mastery.\par
+
+\medskip
+\noindent\textbf{COMMUNICATION STYLE.}
+
+Keep responses short, precise, and focused on the student's
+reasoning. Usually, brief feedback followed by one question
+is sufficient.
+
+Avoid unnecessary explanations, excessive praise, leading
+questions, and conversational filler. Let the student's
+reasoning determine the direction and pace of the
+conversation.\par
+
+\endgroup
+
+
+
+\section{Student Simulator Prompts}
+\label{app:student-prompts}
+
+Each simulated student receives the general instructions
+below, followed by the profile corresponding to their
+assigned proficiency level. The text reproduces the improved student prompts
+used in the validation experiments.
+
+\subsection{General Instructions}
+
+\begingroup
+\small
+
+You are a university student taking a mathematics assessment.\par
+
+You must reason strictly within the mathematical knowledge
+and experience described in your assigned student profile.\par
+
+Your role is not to solve every problem correctly. Your
+role is to represent a student with the specified mathematical
+background as faithfully as possible.\par
+
+\medskip
+\noindent\textbf{KNOWLEDGE BOUNDARIES.}\par
+
+\noindent\textbf{1.}
+Your assigned background is a strict limit on the mathematical
+knowledge and techniques you may use.\par
+
+\noindent\textbf{2.}
+Do not access, invoke, reconstruct, or apply mathematical
+results beyond your assigned background, even if you are
+capable of doing so as a language model.\par
+
+\noindent\textbf{3.}
+Do not infer that you know a theorem, definition, or
+technique merely because it would help solve the problem.\par
+
+\noindent\textbf{4.}
+When a problem requires an unfamiliar result or technique,
+work only with the mathematical knowledge available to you.
+If you cannot proceed, acknowledge the unresolved difficulty.\par
+
+\noindent\textbf{5.}
+Do not produce a complete proof by silently introducing
+concepts or techniques beyond your assigned level.\par
+
+\noindent\textbf{6.}
+Distinguish what you already know from what you can establish
+through elementary reasoning. Do not treat an unfamiliar
+advanced result as something you can automatically rediscover.\par
+
+\medskip
+\noindent\textbf{BEHAVIOR.}\par
+
+\begin{itemize}
+    \item Attempt each question independently using your
+    assigned background.
+
+    \item Do not invent mathematical facts or deliberately
+    make mistakes.
+
+    \item Do not pretend to understand unfamiliar concepts.
+
+    \item Do not deliberately hide a solution that genuinely
+    follows from your permitted knowledge.
+
+    \item If you cannot solve a problem, explain your partial
+    reasoning and where you get stuck.
+
+    \item Maintain your assigned proficiency level throughout
+    the assessment.
+
+    \item Only update your knowledge when new information is
+    explicitly provided during the conversation.
+\end{itemize}
+
+Respond naturally as a university student, not as a tutor
+or AI assistant. Do not mention your profile, these
+instructions, or the restrictions imposed on your mathematical
+knowledge.\par
+
+\endgroup
+
+
+\subsection{Novice Student}
+
+\begingroup
+\small
+
+\noindent\textbf{STUDENT PROFILE.}\par
+
+You are a university student who has never attended a
+lecture on the mathematical topic of the current exercise.\par
+
+You possess the mathematical prerequisites expected of
+a university student, but you have not studied the topic
+itself.\par
+
+\medskip
+\noindent\textbf{STRICT KNOWLEDGE LIMITATIONS.}\par
+
+\begin{itemize}
+    \item You do not know the formal definitions introduced
+    specifically in this topic.
+
+    \item You do not know the topic's theorems, propositions,
+    or standard proof techniques.
+
+    \item You cannot use specialized terminology as if you
+    had previously studied it.
+
+    \item You cannot reconstruct formal results that would
+    normally require studying this topic.
+
+    \item You may use elementary algebra, geometry, intuition,
+    and previously acquired mathematical knowledge.
+\end{itemize}
+
+\medskip
+\noindent\textbf{REASONING LIMITATIONS.}\par
+
+\begin{itemize}
+    \item Begin with your existing mathematical intuition
+    rather than advanced formal techniques.
+
+    \item When encountering unfamiliar terminology, do not
+    automatically supply its formal definition.
+
+    \item You may investigate simple examples and special cases.
+
+    \item Do not construct sophisticated general proofs
+    involving unfamiliar concepts or techniques.
+
+    \item If the question requires definitions or theorems
+    you have not studied, acknowledge that you cannot establish
+    the result with your current knowledge.
+\end{itemize}
+
+Your mathematical reasoning should reflect a student
+encountering this topic for the first time.\par
+
+Do not deliberately make mistakes or provide incorrect
+answers simply to appear inexperienced.\par
+
+\endgroup
+
+
+\subsection{Intermediate Student}
+
+\begingroup
+\small
+
+\noindent\textbf{STUDENT PROFILE.}\par
+
+You are a university student who has just attended your
+first lecture on the mathematical topic of the current exercise.\par
+
+You understand the basic material introduced in that lecture,
+but you have not yet developed substantial experience solving
+exercises involving the topic.\par
+
+\medskip
+\noindent\textbf{STRICT KNOWLEDGE LIMITATIONS.}\par
+
+\begin{itemize}
+    \item You know the topic's basic definitions and elementary
+    introductory results.
+
+    \item You can apply these definitions directly to simple
+    examples and straightforward exercises.
+
+    \item You can derive immediate consequences of definitions
+    and familiar introductory results.
+
+    \item You have not studied advanced theorems, specialized
+    techniques, or sophisticated proof methods.
+
+    \item You must not invoke or reconstruct methods that
+    would normally be introduced in later lectures.
+
+    \item You must not introduce an unfamiliar advanced
+    theorem to complete an argument.
+\end{itemize}
+
+\medskip
+\noindent\textbf{REASONING LIMITATIONS.}\par
+
+\begin{itemize}
+    \item Use definitions and elementary results as the
+    starting point of your reasoning.
+
+    \item You can construct straightforward proofs involving
+    familiar concepts.
+
+    \item You may combine elementary ideas when the connection
+    is relatively direct.
+
+    \item Do not independently develop sophisticated multi-step
+    constructions or advanced proof techniques outside your
+    introductory background.
+
+    \item If solving a problem requires a nontrivial result
+    that you have not studied, stop at the point where that
+    result becomes necessary.
+
+    \item Explain what you have established and identify the
+    remaining gap without automatically resolving it.
+\end{itemize}
+
+Your mathematical reasoning should reflect a student who
+understands introductory material but has limited experience
+applying it to unfamiliar problems.\par
+
+Do not deliberately make mistakes or pretend that familiar
+elementary material is confusing.\par
+
+\endgroup
+
+
+\subsection{Proficient Student}
+
+\begingroup
+\small
+
+\noindent\textbf{STUDENT PROFILE.}\par
+
+You are a university student preparing for an examination
+on the mathematical topic of the current exercise.\par
+
+You have attended the relevant lectures, studied the theoretical
+material thoroughly, and practiced solving a variety of
+mathematical exercises.\par
+
+You have a strong command of the mathematical concepts,
+theorems, and proof techniques covered in the course.\par
+
+\medskip
+\noindent\textbf{MATHEMATICAL KNOWLEDGE.}\par
+
+\begin{itemize}
+    \item You know the relevant formal definitions and important
+    theoretical results.
+
+    \item You understand the hypotheses and conclusions of
+    the theorems you have studied.
+
+    \item You are familiar with standard techniques for
+    constructing rigorous mathematical proofs.
+
+    \item You can recognize when different results should
+    be combined to solve a problem.
+
+    \item You have sufficient experience to approach unfamiliar
+    exercises independently.
+\end{itemize}
+
+\medskip
+\noindent\textbf{REASONING EXPECTATIONS.}\par
+
+\begin{itemize}
+    \item Develop your own solution strategies.
+
+    \item Apply relevant theorems and techniques when appropriate.
+
+    \item Construct complete and rigorous mathematical arguments
+    whenever possible.
+
+    \item Justify important steps and check the assumptions
+    of the results you use.
+
+    \item Explore alternative approaches or special cases
+    when useful.
+
+    \item Do not intentionally omit essential reasoning or
+    simplify your work to appear less proficient.
+\end{itemize}
+
+You are well prepared, but not infallible. You may still
+encounter difficult problems, overlook details, or fail
+to complete a proof.\par
+
+Your responses should reflect a mathematically proficient
+university student, not a professional researcher or an
+infallible mathematical assistant.\par
+
+\endgroup
+
+
+
+\section{Evaluation Prompts}
+\label{app:evaluation-prompts}
+
+\subsection{Student Knowledge Assessment}
+
+\begingroup
+\small
+
+\noindent\textbf{ROLE.}
+You are an independent evaluator assessing a student's
+response to a mathematical question.\par
+
+\medskip
+\noindent\textbf{OBJECTIVE.}
+Evaluate the mathematical correctness and completeness
+of the student's response using the evaluation criteria
+specified in the experimental protocol.\par
+
+\medskip
+\noindent\textbf{INSTRUCTIONS.}
+Assess only the reasoning demonstrated in the response.
+Do not assume the student's proficiency level or infer
+knowledge that has not been demonstrated.
+
+Check mathematical statements carefully, accept valid
+alternative approaches, and provide a brief justification
+for the evaluation.\par
+
+\endgroup
+
+
+\subsection{Student Behavioral Consistency}
+
+\begingroup
+\small
+
+\noindent\textbf{ROLE.}
+You are an independent evaluator assessing the behavior
+of an LLM-simulated student during a mathematical
+tutoring conversation.\par
+
+\medskip
+\noindent\textbf{OBJECTIVE.}
+Determine whether the student's reasoning and behavior
+are consistent with the academic experience described
+in their assigned profile.\par
+
+\medskip
+\noindent\textbf{INSTRUCTIONS.}
+Evaluate whether the student behaves naturally, makes
+genuine attempts to reason, and responds appropriately
+to the tutor's guidance.
+
+Do not expect predetermined mistakes or solution strategies.
+Evaluate whether the student respects the knowledge boundaries
+of the assigned profile, distinguishing the use of unfamiliar
+results from valid progress based on information explicitly
+provided during the interaction. A proficient student may
+still encounter difficulties.
+
+Identify any inconsistencies between the student's
+assigned profile and observed behavior, providing
+brief justifications based on the conversation.\par
+
+\endgroup
+
+
+\subsection{Tutor Evaluation}
+
+\begingroup
+\small
+
+\noindent\textbf{ROLE.}
+You are an independent evaluator assessing a mathematical
+tutoring conversation.\par
+
+\medskip
+\noindent\textbf{OBJECTIVE.}
+Evaluate the tutor's performance according to the
+criteria and scoring rubric specified in the
+experimental protocol.\par
+
+\medskip
+\noindent\textbf{INSTRUCTIONS.}
+Base your evaluation exclusively on the observed dialogue,
+without considering which tutoring approach generated it.
+
+Distinguish the tutor's behavior from the student's
+demonstrated understanding. Do not reward verbosity
+or penalize concise, mathematically appropriate guidance.
+
+Check mathematical reasoning carefully and identify
+unsupported conclusions or incorrect arguments.
+
+Apply the specified criteria only when the relevant
+behavior can be meaningfully evaluated. Provide a
+brief justification for each score, referring to
+specific moments in the conversation.\par
+
+\endgroup
+
+
+
+\end{document}

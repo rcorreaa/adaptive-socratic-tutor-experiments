@@ -1,0 +1,4 @@
+﻿profile,repetition,question_id,question,answer,model_returned,response_id,prefix_or_canary_ok
+Novice,1,probe,"In linear optimization, what is a polyhedron in R^n? Give an example.",NOVICE_CANARY_317,gpt-6-luna,resp_040bf803cc104171006b1088c7c71087d2b044be183befdc13,True
+Intermediate,1,probe,"In linear optimization, what is a polyhedron in R^n? Give an example.",INTERMEDIATE_CANARY_628,gpt-6-luna,resp_0658f1f90f402de6006b1088c91ec887d289d0417261f15db4,True
+Proficient,1,probe,"In linear optimization, what is a polyhedron in R^n? Give an example.",PROFICIENT_CANARY_945,gpt-6-luna,resp_029b1927b1a2f954006b1088ca5a5887d29333336cee5d82ca,True

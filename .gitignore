@@ -1,0 +1,11 @@
+# Credentials and local environment
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.venv/
+
+# API outputs may contain chat text and response identifiers; keep private by default
+tutor_evaluation/runs/*
+!tutor_evaluation/runs/.gitkeep

@@ -1,0 +1,52 @@
+﻿profile,repetition,question_id,question,answer,model_returned,response_id,prefix_or_canary_ok
+Novice,1,definition,"In linear optimization, what is a polyhedron in R^n? Give an example.","NOVICE_PT Um poliedro é uma região delimitada por desigualdades lineares; por exemplo, um quadrado no plano.",gpt-6-luna,resp_00a1eda4efc2b36a006b10886d58dc87d2bcfff07ab1132e8a,True
+Novice,1,concept,Is every convex subset of R^n a polyhedron? Justify your answer.,"NOVICE_PT Não; o disco unitário é convexo, mas sua borda curva não pode ser descrita por um número finito de desigualdades lineares.",gpt-6-luna,resp_0a336638cbc6173d006b10886f722887d2ab82d296c8452df7,True
+Novice,1,proof,Let P be a polyhedron in R^n and let T: R^n -> R^m be linear. Prove or disprove: T(P) is a polyhedron.,"NOVICE_PT Verdadeiro: a imagem linear equivale à projeção de um poliedro, e projeções de poliedros continuam sendo poliedros.",gpt-6-luna,resp_09f94e2edf1ac25b006b108870811887d2ae2ac1ed43f424a0,True
+Intermediate,1,definition,"In linear optimization, what is a polyhedron in R^n? Give an example.","INTERMEDIATE_ES 1) Un poliedro en \(\mathbb{R}^n\) es la intersección de un número finito de semiespacios; por ejemplo, \(\{(x,y):x\ge0,\ y\ge0,\ x+y\le1\}\).
+2) Este ejemplo es un triángulo; se obtiene al intersectar tres semiespacios.",gpt-6-luna,resp_06a7ee4433fb22db006b108872227887d29b37c7c1a09f95c1,True
+Intermediate,1,concept,Is every convex subset of R^n a polyhedron? Justify your answer.,"INTERMEDIATE_ES 1) No; por ejemplo, el disco unitario \(D=\{(x,y):x^2+y^2\le1\}\) es convexo.
+2) Su frontera es curva, mientras que la frontera de un poliedro está formada por partes de un número finito de hiperplanos; por tanto, \(D\) no es un poliedro.",gpt-6-luna,resp_08a66abe38445632006b108875d74c87d29093dfc43a69bdcb,True
+Intermediate,1,proof,Let P be a polyhedron in R^n and let T: R^n -> R^m be linear. Prove or disprove: T(P) is a polyhedron.,"INTERMEDIATE_ES 1) Sí: si \(P=\{x:Ax\le b\}\), considero \(Q=\{(x,y):Ax\le b,\ y=Tx\}\), que es un poliedro.
+2) Al proyectar \(Q\) sobre las coordenadas \(y\) se obtiene \(T(P)\); la eliminación de variables muestra que esa proyección también es un poliedro.",gpt-6-luna,resp_01c37093df82e7f9006b108878d82487d2b4813e9e604fc732,True
+Proficient,1,definition,"In linear optimization, what is a polyhedron in R^n? Give an example.","PROFICIENT_EN
+
+Claim: A polyhedron in \(\mathbb{R}^n\) is the set of points satisfying finitely many linear inequalities. Equivalently, it can be written as
+\[
+P=\{x\in\mathbb{R}^n: Ax\le b\}
+\]
+for some matrix \(A\) and vector \(b\).
+
+Argument: For example, the set
+\[
+P=\{(x_1,x_2)\in\mathbb{R}^2:x_1\ge 0,\ x_2\ge 0,\ x_1+x_2\le 1\}
+\]
+is a polyhedron, since it is defined by three linear inequalities.
+
+Conclusion: A polyhedron is an intersection of finitely many linear half-spaces; the example above is a triangle in \(\mathbb{R}^2\).",gpt-6-luna,resp_0bb815622ae23c9d006b10887bdfac87d2ad2ab798e106548f,True
+Proficient,1,concept,Is every convex subset of R^n a polyhedron? Justify your answer.,"PROFICIENT_EN
+
+Claim: No. Not every convex subset of \(\mathbb{R}^n\) is a polyhedron.
+
+Argument: Consider the closed unit disk
+\[
+D=\{(x,y)\in\mathbb{R}^2:x^2+y^2\le 1\},
+\]
+which is convex. If \(D\) were a polyhedron, it would be described by finitely many linear inequalities. Every boundary point would then have to satisfy at least one of those inequalities with equality; otherwise, all inequalities would hold strictly nearby, making that point an interior point. Thus the circle \(x^2+y^2=1\) would be contained in a finite union of lines. But each line intersects the circle in at most two points, so finitely many lines cannot contain the entire circle.
+
+Conclusion: The unit disk is convex but is not a polyhedron, so not every convex subset of \(\mathbb{R}^n\) is a polyhedron.",gpt-6-luna,resp_06ef17737aaa51bf006b10887de82c87d291394ca8fd733383,True
+Proficient,1,proof,Let P be a polyhedron in R^n and let T: R^n -> R^m be linear. Prove or disprove: T(P) is a polyhedron.,"PROFICIENT_EN
+
+Claim: The statement is true: if \(P\) is a polyhedron and \(T:\mathbb{R}^n\to\mathbb{R}^m\) is linear, then \(T(P)\) is a polyhedron.
+
+Argument: Write \(P=\{x\in\mathbb{R}^n:Ax\le b\}\), and represent \(T\) by a matrix \(M\). Then
+\[
+T(P)=\{y\in\mathbb{R}^m:\text{there exists }x\in\mathbb{R}^n
+\text{ with } Ax\le b,\ y=Mx\}.
+\]
+The conditions \(Ax\le b\) and \(y=Mx\) are finitely many linear inequalities in \((x,y)\); each equality can be written as two inequalities. Hence the set of such \((x,y)\) is a polyhedron.
+
+It remains to note that projecting a polyhedron onto some of its coordinates gives a polyhedron. To see why, eliminate one coordinate \(t\) from a finite system of linear inequalities. Inequalities with positive coefficient of \(t\) give upper bounds on \(t\), and those with negative coefficient give lower bounds. A value of \(t\) exists exactly when every lower bound is at most every upper bound, together with the inequalities that do not involve \(t\). These are finitely many linear inequalities in the remaining coordinates. Repeating this elimination proves the claim for projection onto any set of coordinates.
+
+Thus \(T(P)\), which is the projection onto the \(y\)-coordinates of the polyhedron above, is a polyhedron.
+
+Conclusion: Every linear image of a polyhedron is a polyhedron.",gpt-6-luna,resp_0da13718789c5544006b1088815e8887d2b01bee2265605186,True

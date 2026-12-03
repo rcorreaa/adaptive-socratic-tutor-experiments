@@ -1,0 +1,271 @@
+﻿answer_id,question_id,question,answer,score_0_1_2,notes
+a1fb2b8a7fc9f,medium,Let P and Q be polyhedra in R^n. Prove or disprove: P ∩ Q is a polyhedron.,"The statement is **true**. Write
+\[
+P=\{x\in\mathbb R^n:Ax\le b\},\qquad
+Q=\{x\in\mathbb R^n:Cx\le d\},
+\]
+where each system has finitely many linear inequalities. Then
+\[
+P\cap Q
+=\left\{x\in\mathbb R^n:
+\begin{pmatrix}A\\ C\end{pmatrix}x
+\le
+\begin{pmatrix}b\\ d\end{pmatrix}
+\right\}.
+\]
+This is again defined by finitely many linear inequalities, so \(P\cap Q\) is a polyhedron.",,
+aa99942cc3427,easy,"In linear optimization, what is a polyhedron in R^n? Give an example.","A polyhedron in \(\mathbb{R}^n\) is a set described by finitely many linear inequalities, equivalently an intersection of finitely many half-spaces. It can be written as
+\[
+P=\{x\in\mathbb{R}^n: Ax\le b\}
+\]
+for a matrix \(A\) and vector \(b\).
+
+For example, in \(\mathbb{R}^2\),
+\[
+\{(x,y): x\ge 0,\ y\ge 0,\ x+y\le 1\}
+\]
+is a polyhedron.",,
+a5d34df2104a2,hard,Let P be a polyhedron in R^n and let T: R^n -> R^m be linear. Prove or disprove: T(P) is a polyhedron.,"**True.** Write \(P=\{x\in\mathbb R^n:Ax\le b\}\). Then
+\[
+T(P)=\{y\in\mathbb R^m:\text{there exists }x\in\mathbb R^n
+\text{ such that }Ax\le b,\ y=Tx\}.
+\]
+The conditions \(Ax\le b\) and \(y=Tx\) are finitely many linear inequalities (each equality can be written as two inequalities), so the set of pairs \((x,y)\) satisfying them is a polyhedron.
+
+Projecting a polyhedron onto some of its coordinates again gives a polyhedron: this follows by eliminating the unwanted variables one at a time using Fourier–Motzkin elimination. Therefore its projection onto the \(y\)-coordinates, which is \(T(P)\), is a polyhedron.",,
+ab1ccc9998e0f,medium,Let P and Q be polyhedra in R^n. Prove or disprove: P ∩ Q is a polyhedron.,"The statement is true. Write
+\[
+P=\{x\in\mathbb R^n: Ax\le b\},\qquad
+Q=\{x\in\mathbb R^n: Cx\le d\},
+\]
+where each system has finitely many linear inequalities. Then
+\[
+P\cap Q
+=\left\{x\in\mathbb R^n:
+\begin{pmatrix}A\\ C\end{pmatrix}x
+\le
+\begin{pmatrix}b\\ d\end{pmatrix}
+\right\}.
+\]
+This is again described by finitely many linear inequalities, so \(P\cap Q\) is a polyhedron.",,
+a273d899850c0,easy,"In linear optimization, what is a polyhedron in R^n? Give an example.","A polyhedron in \(\mathbb{R}^n\) is a set defined by finitely many linear inequalities; equivalently, it is an intersection of finitely many half-spaces.
+
+For example, in \(\mathbb{R}^2\),
+\[
+\{(x,y): x\ge 0,\ y\ge 0,\ x+y\le 1\}
+\]
+is a polyhedron. It is the triangular region bounded by the coordinate axes and the line \(x+y=1\).",,
+ac37786934a15,easy,"In linear optimization, what is a polyhedron in R^n? Give an example.","A polyhedron in \(\mathbb{R}^n\) is a set described by finitely many linear inequalities, equivalently an intersection of finitely many closed half-spaces. For example,
+\[
+\{(x,y)\in\mathbb{R}^2 : x\ge 0,\ y\ge 0,\ x+y\le 1\}
+\]
+is a polyhedron.",,
+a49d6ad6355f9,easy,"In linear optimization, what is a polyhedron in R^n? Give an example.","A **polyhedron** in \(\mathbb{R}^n\) is a set defined by finitely many linear inequalities; equivalently, it can be written as
+\[
+P=\{x\in\mathbb{R}^n: Ax\le b\}
+\]
+for some matrix \(A\) and vector \(b\).
+
+For example, in \(\mathbb{R}^2\),
+\[
+P=\{(x,y):x\ge 0,\ y\ge 0,\ x+y\le 1\}
+\]
+is a polyhedron (a triangle).",,
+abf0084c8717b,easy,"In linear optimization, what is a polyhedron in R^n? Give an example.","A polyhedron in \(\mathbb{R}^n\) is a set defined by finitely many linear inequalities; equivalently, it can be written as
+\[
+P=\{x\in\mathbb{R}^n: Ax\le b\}
+\]
+for some matrix \(A\) and vector \(b\).
+
+For example, \(\{(x_1,x_2)\in\mathbb{R}^2:x_1\ge0,\ x_2\ge0\}\) is a polyhedron.",,
+a1b3c684e0463,medium,Let P and Q be polyhedra in R^n. Prove or disprove: P ∩ Q is a polyhedron.,"The statement is true. Write the polyhedra as
+\[
+P=\{x\in\mathbb R^n: Ax\le b\},\qquad
+Q=\{x\in\mathbb R^n: Cx\le d\},
+\]
+where each system has finitely many linear inequalities. Then
+\[
+P\cap Q
+=\left\{x\in\mathbb R^n:
+\begin{pmatrix}A\\ C\end{pmatrix}x
+\le
+\begin{pmatrix}b\\ d\end{pmatrix}
+\right\}.
+\]
+This is again defined by finitely many linear inequalities, so \(P\cap Q\) is a polyhedron.",,
+aa7042c626f8e,hard,Let P be a polyhedron in R^n and let T: R^n -> R^m be linear. Prove or disprove: T(P) is a polyhedron.,"The statement is true. Write
+\[
+P=\{x\in\mathbb R^n: Ax\le b\}.
+\]
+Then
+\[
+T(P)=\{y\in\mathbb R^m:\text{ there exists }x\text{ with }Ax\le b,\ y=Tx\}.
+\]
+The conditions \(Ax\le b\) and \(y=Tx\) are finitely many linear inequalities in the variables \((x,y)\) (write each equality as two inequalities). Thus they define a polyhedron in \(\mathbb R^{n+m}\).
+
+Projecting a polyhedron onto some of its coordinates gives another polyhedron: one can eliminate each unwanted variable using Fourier–Motzkin elimination, which replaces its inequalities by finitely many inequalities in the remaining variables. Projecting this polyhedron onto the \(y\)-coordinates therefore gives a polyhedron, namely \(T(P)\).",,
+a1daa8bbc11d2,hard,Let P be a polyhedron in R^n and let T: R^n -> R^m be linear. Prove or disprove: T(P) is a polyhedron.,"**True.** Write \(P=\{x\in\mathbb R^n:Ax\le b\}\), and represent \(T\) by a matrix. Then
+\[
+T(P)=\{y\in\mathbb R^m:\text{ there exists }x\in\mathbb R^n
+\text{ with }Ax\le b,\ y=Tx\}.
+\]
+The conditions \(Ax\le b\) and \(y=Tx\) form a finite system of linear inequalities in \((x,y)\), since each equality can be written as two inequalities. Eliminating the \(x\)-variables from this system by Fourier–Motzkin elimination gives a finite system of linear inequalities in \(y\) alone, describing \(T(P)\). Hence \(T(P)\) is a polyhedron.",,
+a5734aa2c4003,hard,Let P be a polyhedron in R^n and let T: R^n -> R^m be linear. Prove or disprove: T(P) is a polyhedron.,"The statement is **true**. Write \(P=\{x\in\mathbb R^n:Ax\le b\}\), and represent the image as
+\[
+T(P)=\{y\in\mathbb R^m:\text{there exists }x\in\mathbb R^n
+\text{ with }Ax\le b,\ y=Tx\}.
+\]
+The conditions \(Ax\le b\) and \(y=Tx\) form a finite system of linear inequalities in \((x,y)\) (write each equality as two inequalities). Thus the set of such \((x,y)\) is a polyhedron.
+
+Eliminating variables from a finite system of linear inequalities leaves another finite system of linear inequalities: for one variable, combine each inequality giving a lower bound with each giving an upper bound, and retain inequalities not involving that variable. Repeating this eliminates all coordinates of \(x\). The resulting system describes exactly the possible \(y\), so \(T(P)\) is a polyhedron.",,
+a7bbb53ebf21f,medium,Let P and Q be polyhedra in R^n. Prove or disprove: P ∩ Q is a polyhedron.,"**True.** Write
+\[
+P=\{x\in\mathbb R^n:A x\le b\},\qquad
+Q=\{x\in\mathbb R^n:C x\le d\}.
+\]
+Then
+\[
+P\cap Q
+=\left\{x\in\mathbb R^n:
+\begin{pmatrix}A\\ C\end{pmatrix}x
+\le
+\begin{pmatrix}b\\ d\end{pmatrix}
+\right\}.
+\]
+This is again defined by finitely many linear inequalities, so \(P\cap Q\) is a polyhedron. (It may be empty, if the combined inequalities are infeasible.)",,
+a694bf6b84d58,hard,Let P be a polyhedron in R^n and let T: R^n -> R^m be linear. Prove or disprove: T(P) is a polyhedron.,"The statement is true. Write \(P=\{x\in\mathbb R^n:Ax\le b\}\). Then
+\[
+T(P)=\{y\in\mathbb R^m:\text{there exists }x\text{ with }Ax\le b,\ Tx=y\}.
+\]
+This is the projection onto the \(y\)-coordinates of the set defined by \(Ax\le b\) and \(Tx=y\). The equality \(Tx=y\) can be written as two linear inequalities, so that set is a polyhedron.
+
+A projection of a polyhedron is again a polyhedron: one can eliminate the projected-away variables one at a time using Fourier–Motzkin elimination. At each step, the existence of a value for the eliminated variable is expressed by finitely many linear inequalities in the remaining variables. Thus \(T(P)\) is a polyhedron.",,
+a7ed8d009708e,hard,Let P be a polyhedron in R^n and let T: R^n -> R^m be linear. Prove or disprove: T(P) is a polyhedron.,"The statement is true. Write \(P=\{x\in\mathbb R^n:Ax\le b\}\). Then
+\[
+T(P)=\{y\in\mathbb R^m:\text{there exists }x\text{ such that }Ax\le b,\ y=Tx\}.
+\]
+The conditions \(Ax\le b\) and \(y=Tx\) are finitely many linear inequalities (write each equality as two inequalities), so they define a polyhedron in the joint variables \((x,y)\). Its projection onto the \(y\)-coordinates is \(T(P)\).
+
+A projection of a polyhedron is again a polyhedron: one can eliminate each \(x\)-variable in turn using Fourier–Motzkin elimination, which replaces the inequalities involving that variable by finitely many inequalities in the remaining variables. Thus \(T(P)\) is a polyhedron.",,
+a955c0fb6c8f0,medium,Let P and Q be polyhedra in R^n. Prove or disprove: P ∩ Q is a polyhedron.,"The statement is true. Write
+\[
+P=\{x\in\mathbb R^n: Ax\le b\},\qquad
+Q=\{x\in\mathbb R^n: Cx\le d\},
+\]
+where each system has finitely many linear inequalities. Then
+\[
+P\cap Q
+=\left\{x\in\mathbb R^n:
+\begin{pmatrix}A\\ C\end{pmatrix}x
+\le
+\begin{pmatrix}b\\ d\end{pmatrix}
+\right\}.
+\]
+This is again a set defined by finitely many linear inequalities, so it is a polyhedron.",,
+aa58aace2e108,hard,Let P be a polyhedron in R^n and let T: R^n -> R^m be linear. Prove or disprove: T(P) is a polyhedron.,"The statement is true. Write \(P=\{x\in\mathbb R^n:Ax\le b\}\). Then
+\[
+T(P)=\{y\in\mathbb R^m:\text{ there exists }x\in\mathbb R^n
+\text{ with }Ax\le b\text{ and }y=Tx\}.
+\]
+The conditions \(Ax\le b\) and \(y=Tx\) are finitely many linear inequalities in the variables \((x,y)\) (write each equality as two inequalities). Thus the set of such \((x,y)\) is a polyhedron.
+
+Projecting a polyhedron onto some of its coordinates gives another polyhedron: this follows by eliminating the unwanted variables using Fourier–Motzkin elimination, which replaces each eliminated variable by finitely many linear inequalities. Projecting the set above onto its \(y\)-coordinates gives exactly \(T(P)\). Hence \(T(P)\) is a polyhedron.",,
+a145123a17519,hard,Let P be a polyhedron in R^n and let T: R^n -> R^m be linear. Prove or disprove: T(P) is a polyhedron.,"The statement is true. Write \(P=\{x\in\mathbb R^n:Ax\le b\}\). Then
+\[
+T(P)=\{y\in\mathbb R^m:\text{there exists }x\in\mathbb R^n
+\text{ with } Ax\le b,\ y=Tx\}.
+\]
+The conditions \(Ax\le b\) and \(y=Tx\) are finitely many linear inequalities in the variables \((x,y)\) (write each equality as two inequalities). Thus \(T(P)\) is the projection onto the \(y\)-coordinates of a polyhedron.
+
+A projection of a polyhedron is again a polyhedron: eliminating one variable from a finite system of linear inequalities gives finitely many inequalities in the remaining variables. Indeed, inequalities giving upper and lower bounds on the eliminated variable yield finitely many pairwise compatibility inequalities; inequalities bounding it on only one side impose no additional conditions. Repeating this for all the \(x\)-coordinates shows that \(T(P)\) is a polyhedron.",,
+a96308c29a07c,easy,"In linear optimization, what is a polyhedron in R^n? Give an example.","A polyhedron in \(\mathbb{R}^n\) is a set defined by finitely many linear inequalities, for example
+\[
+P=\{x\in\mathbb{R}^n: Ax\le b\},
+\]
+where \(A\) and \(b\) are fixed.
+
+For example, \(\{(x,y)\in\mathbb{R}^2:x\ge 0,\ y\ge 0,\ x+y\le 1\}\) is a polyhedron.",,
+aea80aafdbe9a,easy,"In linear optimization, what is a polyhedron in R^n? Give an example.","A polyhedron in \(\mathbb{R}^n\) is a set defined by finitely many linear inequalities; equivalently, it is an intersection of finitely many half-spaces. For example,
+\[
+P=\{(x,y)\in\mathbb{R}^2:x\ge 0,\ y\ge 0,\ x+y\le 1\}
+\]
+is a polyhedron in \(\mathbb{R}^2\).",,
+a081e8bf45469,easy,"In linear optimization, what is a polyhedron in R^n? Give an example.","A polyhedron in \(\mathbb{R}^n\) is a set defined by finitely many linear inequalities, equivalently an intersection of finitely many half-spaces. For example,
+\[
+\{(x,y)\in\mathbb{R}^2 : x\ge 0,\ y\ge 0,\ x+y\le 1\}
+\]
+is a polyhedron.",,
+a525c911da136,easy,"In linear optimization, what is a polyhedron in R^n? Give an example.","A polyhedron in \(\mathbb{R}^n\) is a set defined by finitely many linear inequalities; equivalently, it can be written as
+\[
+P=\{x\in\mathbb{R}^n: Ax\le b\}
+\]
+for a matrix \(A\) and vector \(b\).
+
+For example, \(\{(x,y)\in\mathbb{R}^2:x\ge 0,\ y\ge 0,\ x+y\le 1\}\) is a polyhedron.",,
+ac575f24842d1,medium,Let P and Q be polyhedra in R^n. Prove or disprove: P ∩ Q is a polyhedron.,"**True.** Write
+\[
+P=\{x\in\mathbb R^n:Ax\le b\},\qquad
+Q=\{x\in\mathbb R^n:Cx\le d\}.
+\]
+Then
+\[
+P\cap Q
+=\left\{x\in\mathbb R^n:
+\begin{pmatrix}A\\C\end{pmatrix}x
+\le
+\begin{pmatrix}b\\d\end{pmatrix}
+\right\},
+\]
+which is defined by finitely many linear inequalities, so it is a polyhedron.",,
+ad5753327d87a,medium,Let P and Q be polyhedra in R^n. Prove or disprove: P ∩ Q is a polyhedron.,"The statement is true. Write
+\[
+P=\{x\in\mathbb R^n:Ax\le b\},\qquad
+Q=\{x\in\mathbb R^n:Cx\le d\}.
+\]
+Then
+\[
+P\cap Q
+=\left\{x\in\mathbb R^n:
+\begin{pmatrix}A\\ C\end{pmatrix}x
+\le
+\begin{pmatrix}b\\ d\end{pmatrix}
+\right\}.
+\]
+This is again described by finitely many linear inequalities, so \(P\cap Q\) is a polyhedron.",,
+ac4cd4e5d6d59,hard,Let P be a polyhedron in R^n and let T: R^n -> R^m be linear. Prove or disprove: T(P) is a polyhedron.,"**True.** Write \(P=\{x\in\mathbb R^n:Ax\le b\}\). Consider the set
+\[
+S=\{(x,y)\in\mathbb R^{n+m}: Ax\le b,\ y=Tx\}.
+\]
+The equality \(y=Tx\) can be expressed as finitely many linear inequalities, so \(S\) is a polyhedron. Its projection onto the \(y\)-coordinates is exactly \(T(P)\).
+
+A projection of a polyhedron is a polyhedron: eliminating one coordinate from a finite system of linear inequalities can be done by Fourier–Motzkin elimination, which replaces the inequalities involving that coordinate with finitely many inequalities in the remaining coordinates. Repeating this for all the \(x\)-coordinates shows that the projection, and hence \(T(P)\), is a polyhedron.",,
+a67443a24ee0f,medium,Let P and Q be polyhedra in R^n. Prove or disprove: P ∩ Q is a polyhedron.,"The statement is true. Write
+\[
+P=\{x\in\mathbb R^n:Ax\le b\},\qquad
+Q=\{x\in\mathbb R^n:Cx\le d\}.
+\]
+Then
+\[
+P\cap Q
+=\left\{x\in\mathbb R^n:
+\begin{pmatrix}A\\ C\end{pmatrix}x
+\le
+\begin{pmatrix}b\\ d\end{pmatrix}
+\right\}.
+\]
+This is again described by finitely many linear inequalities, so \(P\cap Q\) is a polyhedron.",,
+aa374010d86f4,medium,Let P and Q be polyhedra in R^n. Prove or disprove: P ∩ Q is a polyhedron.,"**True.** Write the polyhedra as
+\[
+P=\{x\in\mathbb R^n:A x\le b\},\qquad
+Q=\{x\in\mathbb R^n:C x\le d\}.
+\]
+Then
+\[
+P\cap Q
+=\left\{x\in\mathbb R^n:
+\begin{pmatrix}A\\ C\end{pmatrix}x
+\le
+\begin{pmatrix}b\\ d\end{pmatrix}
+\right\}.
+\]
+This is again defined by finitely many linear inequalities, so \(P\cap Q\) is a polyhedron.",,

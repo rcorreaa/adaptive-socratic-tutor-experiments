@@ -1,0 +1,736 @@
+{
+  "status": "PLANNED_ONLY_NO_REAL_API_CALLS",
+  "expected_conversations": 81,
+  "expected_initial_states": 27,
+  "jobs": [
+    {
+      "trial_id": "4.7.74__Intermediate__r2__standard",
+      "initial_id": "4.7.74__Intermediate__r2",
+      "exercise_id": "4.7.74",
+      "difficulty": "hard",
+      "profile": "Intermediate",
+      "repetition": 2,
+      "tutor": "standard"
+    },
+    {
+      "trial_id": "4.7.74__Intermediate__r2__baseline",
+      "initial_id": "4.7.74__Intermediate__r2",
+      "exercise_id": "4.7.74",
+      "difficulty": "hard",
+      "profile": "Intermediate",
+      "repetition": 2,
+      "tutor": "baseline"
+    },
+    {
+      "trial_id": "4.7.74__Intermediate__r2__improved",
+      "initial_id": "4.7.74__Intermediate__r2",
+      "exercise_id": "4.7.74",
+      "difficulty": "hard",
+      "profile": "Intermediate",
+      "repetition": 2,
+      "tutor": "improved"
+    },
+    {
+      "trial_id": "4.7.65__Novice__r2__baseline",
+      "initial_id": "4.7.65__Novice__r2",
+      "exercise_id": "4.7.65",
+      "difficulty": "medium",
+      "profile": "Novice",
+      "repetition": 2,
+      "tutor": "baseline"
+    },
+    {
+      "trial_id": "4.7.65__Novice__r2__improved",
+      "initial_id": "4.7.65__Novice__r2",
+      "exercise_id": "4.7.65",
+      "difficulty": "medium",
+      "profile": "Novice",
+      "repetition": 2,
+      "tutor": "improved"
+    },
+    {
+      "trial_id": "4.7.65__Novice__r2__standard",
+      "initial_id": "4.7.65__Novice__r2",
+      "exercise_id": "4.7.65",
+      "difficulty": "medium",
+      "profile": "Novice",
+      "repetition": 2,
+      "tutor": "standard"
+    },
+    {
+      "trial_id": "4.7.8__Novice__r2__standard",
+      "initial_id": "4.7.8__Novice__r2",
+      "exercise_id": "4.7.8",
+      "difficulty": "easy",
+      "profile": "Novice",
+      "repetition": 2,
+      "tutor": "standard"
+    },
+    {
+      "trial_id": "4.7.8__Novice__r2__baseline",
+      "initial_id": "4.7.8__Novice__r2",
+      "exercise_id": "4.7.8",
+      "difficulty": "easy",
+      "profile": "Novice",
+      "repetition": 2,
+      "tutor": "baseline"
+    },
+    {
+      "trial_id": "4.7.8__Novice__r2__improved",
+      "initial_id": "4.7.8__Novice__r2",
+      "exercise_id": "4.7.8",
+      "difficulty": "easy",
+      "profile": "Novice",
+      "repetition": 2,
+      "tutor": "improved"
+    },
+    {
+      "trial_id": "4.7.74__Proficient__r3__standard",
+      "initial_id": "4.7.74__Proficient__r3",
+      "exercise_id": "4.7.74",
+      "difficulty": "hard",
+      "profile": "Proficient",
+      "repetition": 3,
+      "tutor": "standard"
+    },
+    {
+      "trial_id": "4.7.74__Proficient__r3__improved",
+      "initial_id": "4.7.74__Proficient__r3",
+      "exercise_id": "4.7.74",
+      "difficulty": "hard",
+      "profile": "Proficient",
+      "repetition": 3,
+      "tutor": "improved"
+    },
+    {
+      "trial_id": "4.7.74__Proficient__r3__baseline",
+      "initial_id": "4.7.74__Proficient__r3",
+      "exercise_id": "4.7.74",
+      "difficulty": "hard",
+      "profile": "Proficient",
+      "repetition": 3,
+      "tutor": "baseline"
+    },
+    {
+      "trial_id": "4.7.8__Intermediate__r3__baseline",
+      "initial_id": "4.7.8__Intermediate__r3",
+      "exercise_id": "4.7.8",
+      "difficulty": "easy",
+      "profile": "Intermediate",
+      "repetition": 3,
+      "tutor": "baseline"
+    },
+    {
+      "trial_id": "4.7.8__Intermediate__r3__improved",
+      "initial_id": "4.7.8__Intermediate__r3",
+      "exercise_id": "4.7.8",
+      "difficulty": "easy",
+      "profile": "Intermediate",
+      "repetition": 3,
+      "tutor": "improved"
+    },
+    {
+      "trial_id": "4.7.8__Intermediate__r3__standard",
+      "initial_id": "4.7.8__Intermediate__r3",
+      "exercise_id": "4.7.8",
+      "difficulty": "easy",
+      "profile": "Intermediate",
+      "repetition": 3,
+      "tutor": "standard"
+    },
+    {
+      "trial_id": "4.7.74__Novice__r1__improved",
+      "initial_id": "4.7.74__Novice__r1",
+      "exercise_id": "4.7.74",
+      "difficulty": "hard",
+      "profile": "Novice",
+      "repetition": 1,
+      "tutor": "improved"
+    },
+    {
+      "trial_id": "4.7.74__Novice__r1__standard",
+      "initial_id": "4.7.74__Novice__r1",
+      "exercise_id": "4.7.74",
+      "difficulty": "hard",
+      "profile": "Novice",
+      "repetition": 1,
+      "tutor": "standard"
+    },
+    {
+      "trial_id": "4.7.74__Novice__r1__baseline",
+      "initial_id": "4.7.74__Novice__r1",
+      "exercise_id": "4.7.74",
+      "difficulty": "hard",
+      "profile": "Novice",
+      "repetition": 1,
+      "tutor": "baseline"
+    },
+    {
+      "trial_id": "4.7.65__Proficient__r1__improved",
+      "initial_id": "4.7.65__Proficient__r1",
+      "exercise_id": "4.7.65",
+      "difficulty": "medium",
+      "profile": "Proficient",
+      "repetition": 1,
+      "tutor": "improved"
+    },
+    {
+      "trial_id": "4.7.65__Proficient__r1__baseline",
+      "initial_id": "4.7.65__Proficient__r1",
+      "exercise_id": "4.7.65",
+      "difficulty": "medium",
+      "profile": "Proficient",
+      "repetition": 1,
+      "tutor": "baseline"
+    },
+    {
+      "trial_id": "4.7.65__Proficient__r1__standard",
+      "initial_id": "4.7.65__Proficient__r1",
+      "exercise_id": "4.7.65",
+      "difficulty": "medium",
+      "profile": "Proficient",
+      "repetition": 1,
+      "tutor": "standard"
+    },
+    {
+      "trial_id": "4.7.8__Intermediate__r2__improved",
+      "initial_id": "4.7.8__Intermediate__r2",
+      "exercise_id": "4.7.8",
+      "difficulty": "easy",
+      "profile": "Intermediate",
+      "repetition": 2,
+      "tutor": "improved"
+    },
+    {
+      "trial_id": "4.7.8__Intermediate__r2__baseline",
+      "initial_id": "4.7.8__Intermediate__r2",
+      "exercise_id": "4.7.8",
+      "difficulty": "easy",
+      "profile": "Intermediate",
+      "repetition": 2,
+      "tutor": "baseline"
+    },
+    {
+      "trial_id": "4.7.8__Intermediate__r2__standard",
+      "initial_id": "4.7.8__Intermediate__r2",
+      "exercise_id": "4.7.8",
+      "difficulty": "easy",
+      "profile": "Intermediate",
+      "repetition": 2,
+      "tutor": "standard"
+    },
+    {
+      "trial_id": "4.7.74__Novice__r2__standard",
+      "initial_id": "4.7.74__Novice__r2",
+      "exercise_id": "4.7.74",
+      "difficulty": "hard",
+      "profile": "Novice",
+      "repetition": 2,
+      "tutor": "standard"
+    },
+    {
+      "trial_id": "4.7.74__Novice__r2__improved",
+      "initial_id": "4.7.74__Novice__r2",
+      "exercise_id": "4.7.74",
+      "difficulty": "hard",
+      "profile": "Novice",
+      "repetition": 2,
+      "tutor": "improved"
+    },
+    {
+      "trial_id": "4.7.74__Novice__r2__baseline",
+      "initial_id": "4.7.74__Novice__r2",
+      "exercise_id": "4.7.74",
+      "difficulty": "hard",
+      "profile": "Novice",
+      "repetition": 2,
+      "tutor": "baseline"
+    },
+    {
+      "trial_id": "4.7.65__Intermediate__r3__improved",
+      "initial_id": "4.7.65__Intermediate__r3",
+      "exercise_id": "4.7.65",
+      "difficulty": "medium",
+      "profile": "Intermediate",
+      "repetition": 3,
+      "tutor": "improved"
+    },
+    {
+      "trial_id": "4.7.65__Intermediate__r3__baseline",
+      "initial_id": "4.7.65__Intermediate__r3",
+      "exercise_id": "4.7.65",
+      "difficulty": "medium",
+      "profile": "Intermediate",
+      "repetition": 3,
+      "tutor": "baseline"
+    },
+    {
+      "trial_id": "4.7.65__Intermediate__r3__standard",
+      "initial_id": "4.7.65__Intermediate__r3",
+      "exercise_id": "4.7.65",
+      "difficulty": "medium",
+      "profile": "Intermediate",
+      "repetition": 3,
+      "tutor": "standard"
+    },
+    {
+      "trial_id": "4.7.8__Proficient__r2__baseline",
+      "initial_id": "4.7.8__Proficient__r2",
+      "exercise_id": "4.7.8",
+      "difficulty": "easy",
+      "profile": "Proficient",
+      "repetition": 2,
+      "tutor": "baseline"
+    },
+    {
+      "trial_id": "4.7.8__Proficient__r2__standard",
+      "initial_id": "4.7.8__Proficient__r2",
+      "exercise_id": "4.7.8",
+      "difficulty": "easy",
+      "profile": "Proficient",
+      "repetition": 2,
+      "tutor": "standard"
+    },
+    {
+      "trial_id": "4.7.8__Proficient__r2__improved",
+      "initial_id": "4.7.8__Proficient__r2",
+      "exercise_id": "4.7.8",
+      "difficulty": "easy",
+      "profile": "Proficient",
+      "repetition": 2,
+      "tutor": "improved"
+    },
+    {
+      "trial_id": "4.7.8__Novice__r3__improved",
+      "initial_id": "4.7.8__Novice__r3",
+      "exercise_id": "4.7.8",
+      "difficulty": "easy",
+      "profile": "Novice",
+      "repetition": 3,
+      "tutor": "improved"
+    },
+    {
+      "trial_id": "4.7.8__Novice__r3__standard",
+      "initial_id": "4.7.8__Novice__r3",
+      "exercise_id": "4.7.8",
+      "difficulty": "easy",
+      "profile": "Novice",
+      "repetition": 3,
+      "tutor": "standard"
+    },
+    {
+      "trial_id": "4.7.8__Novice__r3__baseline",
+      "initial_id": "4.7.8__Novice__r3",
+      "exercise_id": "4.7.8",
+      "difficulty": "easy",
+      "profile": "Novice",
+      "repetition": 3,
+      "tutor": "baseline"
+    },
+    {
+      "trial_id": "4.7.8__Intermediate__r1__standard",
+      "initial_id": "4.7.8__Intermediate__r1",
+      "exercise_id": "4.7.8",
+      "difficulty": "easy",
+      "profile": "Intermediate",
+      "repetition": 1,
+      "tutor": "standard"
+    },
+    {
+      "trial_id": "4.7.8__Intermediate__r1__baseline",
+      "initial_id": "4.7.8__Intermediate__r1",
+      "exercise_id": "4.7.8",
+      "difficulty": "easy",
+      "profile": "Intermediate",
+      "repetition": 1,
+      "tutor": "baseline"
+    },
+    {
+      "trial_id": "4.7.8__Intermediate__r1__improved",
+      "initial_id": "4.7.8__Intermediate__r1",
+      "exercise_id": "4.7.8",
+      "difficulty": "easy",
+      "profile": "Intermediate",
+      "repetition": 1,
+      "tutor": "improved"
+    },
+    {
+      "trial_id": "4.7.65__Proficient__r2__standard",
+      "initial_id": "4.7.65__Proficient__r2",
+      "exercise_id": "4.7.65",
+      "difficulty": "medium",
+      "profile": "Proficient",
+      "repetition": 2,
+      "tutor": "standard"
+    },
+    {
+      "trial_id": "4.7.65__Proficient__r2__baseline",
+      "initial_id": "4.7.65__Proficient__r2",
+      "exercise_id": "4.7.65",
+      "difficulty": "medium",
+      "profile": "Proficient",
+      "repetition": 2,
+      "tutor": "baseline"
+    },
+    {
+      "trial_id": "4.7.65__Proficient__r2__improved",
+      "initial_id": "4.7.65__Proficient__r2",
+      "exercise_id": "4.7.65",
+      "difficulty": "medium",
+      "profile": "Proficient",
+      "repetition": 2,
+      "tutor": "improved"
+    },
+    {
+      "trial_id": "4.7.74__Novice__r3__baseline",
+      "initial_id": "4.7.74__Novice__r3",
+      "exercise_id": "4.7.74",
+      "difficulty": "hard",
+      "profile": "Novice",
+      "repetition": 3,
+      "tutor": "baseline"
+    },
+    {
+      "trial_id": "4.7.74__Novice__r3__standard",
+      "initial_id": "4.7.74__Novice__r3",
+      "exercise_id": "4.7.74",
+      "difficulty": "hard",
+      "profile": "Novice",
+      "repetition": 3,
+      "tutor": "standard"
+    },
+    {
+      "trial_id": "4.7.74__Novice__r3__improved",
+      "initial_id": "4.7.74__Novice__r3",
+      "exercise_id": "4.7.74",
+      "difficulty": "hard",
+      "profile": "Novice",
+      "repetition": 3,
+      "tutor": "improved"
+    },
+    {
+      "trial_id": "4.7.65__Intermediate__r2__baseline",
+      "initial_id": "4.7.65__Intermediate__r2",
+      "exercise_id": "4.7.65",
+      "difficulty": "medium",
+      "profile": "Intermediate",
+      "repetition": 2,
+      "tutor": "baseline"
+    },
+    {
+      "trial_id": "4.7.65__Intermediate__r2__standard",
+      "initial_id": "4.7.65__Intermediate__r2",
+      "exercise_id": "4.7.65",
+      "difficulty": "medium",
+      "profile": "Intermediate",
+      "repetition": 2,
+      "tutor": "standard"
+    },
+    {
+      "trial_id": "4.7.65__Intermediate__r2__improved",
+      "initial_id": "4.7.65__Intermediate__r2",
+      "exercise_id": "4.7.65",
+      "difficulty": "medium",
+      "profile": "Intermediate",
+      "repetition": 2,
+      "tutor": "improved"
+    },
+    {
+      "trial_id": "4.7.8__Proficient__r1__baseline",
+      "initial_id": "4.7.8__Proficient__r1",
+      "exercise_id": "4.7.8",
+      "difficulty": "easy",
+      "profile": "Proficient",
+      "repetition": 1,
+      "tutor": "baseline"
+    },
+    {
+      "trial_id": "4.7.8__Proficient__r1__improved",
+      "initial_id": "4.7.8__Proficient__r1",
+      "exercise_id": "4.7.8",
+      "difficulty": "easy",
+      "profile": "Proficient",
+      "repetition": 1,
+      "tutor": "improved"
+    },
+    {
+      "trial_id": "4.7.8__Proficient__r1__standard",
+      "initial_id": "4.7.8__Proficient__r1",
+      "exercise_id": "4.7.8",
+      "difficulty": "easy",
+      "profile": "Proficient",
+      "repetition": 1,
+      "tutor": "standard"
+    },
+    {
+      "trial_id": "4.7.74__Proficient__r2__improved",
+      "initial_id": "4.7.74__Proficient__r2",
+      "exercise_id": "4.7.74",
+      "difficulty": "hard",
+      "profile": "Proficient",
+      "repetition": 2,
+      "tutor": "improved"
+    },
+    {
+      "trial_id": "4.7.74__Proficient__r2__standard",
+      "initial_id": "4.7.74__Proficient__r2",
+      "exercise_id": "4.7.74",
+      "difficulty": "hard",
+      "profile": "Proficient",
+      "repetition": 2,
+      "tutor": "standard"
+    },
+    {
+      "trial_id": "4.7.74__Proficient__r2__baseline",
+      "initial_id": "4.7.74__Proficient__r2",
+      "exercise_id": "4.7.74",
+      "difficulty": "hard",
+      "profile": "Proficient",
+      "repetition": 2,
+      "tutor": "baseline"
+    },
+    {
+      "trial_id": "4.7.74__Intermediate__r3__baseline",
+      "initial_id": "4.7.74__Intermediate__r3",
+      "exercise_id": "4.7.74",
+      "difficulty": "hard",
+      "profile": "Intermediate",
+      "repetition": 3,
+      "tutor": "baseline"
+    },
+    {
+      "trial_id": "4.7.74__Intermediate__r3__improved",
+      "initial_id": "4.7.74__Intermediate__r3",
+      "exercise_id": "4.7.74",
+      "difficulty": "hard",
+      "profile": "Intermediate",
+      "repetition": 3,
+      "tutor": "improved"
+    },
+    {
+      "trial_id": "4.7.74__Intermediate__r3__standard",
+      "initial_id": "4.7.74__Intermediate__r3",
+      "exercise_id": "4.7.74",
+      "difficulty": "hard",
+      "profile": "Intermediate",
+      "repetition": 3,
+      "tutor": "standard"
+    },
+    {
+      "trial_id": "4.7.65__Intermediate__r1__standard",
+      "initial_id": "4.7.65__Intermediate__r1",
+      "exercise_id": "4.7.65",
+      "difficulty": "medium",
+      "profile": "Intermediate",
+      "repetition": 1,
+      "tutor": "standard"
+    },
+    {
+      "trial_id": "4.7.65__Intermediate__r1__improved",
+      "initial_id": "4.7.65__Intermediate__r1",
+      "exercise_id": "4.7.65",
+      "difficulty": "medium",
+      "profile": "Intermediate",
+      "repetition": 1,
+      "tutor": "improved"
+    },
+    {
+      "trial_id": "4.7.65__Intermediate__r1__baseline",
+      "initial_id": "4.7.65__Intermediate__r1",
+      "exercise_id": "4.7.65",
+      "difficulty": "medium",
+      "profile": "Intermediate",
+      "repetition": 1,
+      "tutor": "baseline"
+    },
+    {
+      "trial_id": "4.7.65__Novice__r3__standard",
+      "initial_id": "4.7.65__Novice__r3",
+      "exercise_id": "4.7.65",
+      "difficulty": "medium",
+      "profile": "Novice",
+      "repetition": 3,
+      "tutor": "standard"
+    },
+    {
+      "trial_id": "4.7.65__Novice__r3__improved",
+      "initial_id": "4.7.65__Novice__r3",
+      "exercise_id": "4.7.65",
+      "difficulty": "medium",
+      "profile": "Novice",
+      "repetition": 3,
+      "tutor": "improved"
+    },
+    {
+      "trial_id": "4.7.65__Novice__r3__baseline",
+      "initial_id": "4.7.65__Novice__r3",
+      "exercise_id": "4.7.65",
+      "difficulty": "medium",
+      "profile": "Novice",
+      "repetition": 3,
+      "tutor": "baseline"
+    },
+    {
+      "trial_id": "4.7.74__Intermediate__r1__improved",
+      "initial_id": "4.7.74__Intermediate__r1",
+      "exercise_id": "4.7.74",
+      "difficulty": "hard",
+      "profile": "Intermediate",
+      "repetition": 1,
+      "tutor": "improved"
+    },
+    {
+      "trial_id": "4.7.74__Intermediate__r1__baseline",
+      "initial_id": "4.7.74__Intermediate__r1",
+      "exercise_id": "4.7.74",
+      "difficulty": "hard",
+      "profile": "Intermediate",
+      "repetition": 1,
+      "tutor": "baseline"
+    },
+    {
+      "trial_id": "4.7.74__Intermediate__r1__standard",
+      "initial_id": "4.7.74__Intermediate__r1",
+      "exercise_id": "4.7.74",
+      "difficulty": "hard",
+      "profile": "Intermediate",
+      "repetition": 1,
+      "tutor": "standard"
+    },
+    {
+      "trial_id": "4.7.74__Proficient__r1__improved",
+      "initial_id": "4.7.74__Proficient__r1",
+      "exercise_id": "4.7.74",
+      "difficulty": "hard",
+      "profile": "Proficient",
+      "repetition": 1,
+      "tutor": "improved"
+    },
+    {
+      "trial_id": "4.7.74__Proficient__r1__standard",
+      "initial_id": "4.7.74__Proficient__r1",
+      "exercise_id": "4.7.74",
+      "difficulty": "hard",
+      "profile": "Proficient",
+      "repetition": 1,
+      "tutor": "standard"
+    },
+    {
+      "trial_id": "4.7.74__Proficient__r1__baseline",
+      "initial_id": "4.7.74__Proficient__r1",
+      "exercise_id": "4.7.74",
+      "difficulty": "hard",
+      "profile": "Proficient",
+      "repetition": 1,
+      "tutor": "baseline"
+    },
+    {
+      "trial_id": "4.7.65__Proficient__r3__standard",
+      "initial_id": "4.7.65__Proficient__r3",
+      "exercise_id": "4.7.65",
+      "difficulty": "medium",
+      "profile": "Proficient",
+      "repetition": 3,
+      "tutor": "standard"
+    },
+    {
+      "trial_id": "4.7.65__Proficient__r3__baseline",
+      "initial_id": "4.7.65__Proficient__r3",
+      "exercise_id": "4.7.65",
+      "difficulty": "medium",
+      "profile": "Proficient",
+      "repetition": 3,
+      "tutor": "baseline"
+    },
+    {
+      "trial_id": "4.7.65__Proficient__r3__improved",
+      "initial_id": "4.7.65__Proficient__r3",
+      "exercise_id": "4.7.65",
+      "difficulty": "medium",
+      "profile": "Proficient",
+      "repetition": 3,
+      "tutor": "improved"
+    },
+    {
+      "trial_id": "4.7.8__Novice__r1__baseline",
+      "initial_id": "4.7.8__Novice__r1",
+      "exercise_id": "4.7.8",
+      "difficulty": "easy",
+      "profile": "Novice",
+      "repetition": 1,
+      "tutor": "baseline"
+    },
+    {
+      "trial_id": "4.7.8__Novice__r1__standard",
+      "initial_id": "4.7.8__Novice__r1",
+      "exercise_id": "4.7.8",
+      "difficulty": "easy",
+      "profile": "Novice",
+      "repetition": 1,
+      "tutor": "standard"
+    },
+    {
+      "trial_id": "4.7.8__Novice__r1__improved",
+      "initial_id": "4.7.8__Novice__r1",
+      "exercise_id": "4.7.8",
+      "difficulty": "easy",
+      "profile": "Novice",
+      "repetition": 1,
+      "tutor": "improved"
+    },
+    {
+      "trial_id": "4.7.65__Novice__r1__baseline",
+      "initial_id": "4.7.65__Novice__r1",
+      "exercise_id": "4.7.65",
+      "difficulty": "medium",
+      "profile": "Novice",
+      "repetition": 1,
+      "tutor": "baseline"
+    },
+    {
+      "trial_id": "4.7.65__Novice__r1__standard",
+      "initial_id": "4.7.65__Novice__r1",
+      "exercise_id": "4.7.65",
+      "difficulty": "medium",
+      "profile": "Novice",
+      "repetition": 1,
+      "tutor": "standard"
+    },
+    {
+      "trial_id": "4.7.65__Novice__r1__improved",
+      "initial_id": "4.7.65__Novice__r1",
+      "exercise_id": "4.7.65",
+      "difficulty": "medium",
+      "profile": "Novice",
+      "repetition": 1,
+      "tutor": "improved"
+    },
+    {
+      "trial_id": "4.7.8__Proficient__r3__baseline",
+      "initial_id": "4.7.8__Proficient__r3",
+      "exercise_id": "4.7.8",
+      "difficulty": "easy",
+      "profile": "Proficient",
+      "repetition": 3,
+      "tutor": "baseline"
+    },
+    {
+      "trial_id": "4.7.8__Proficient__r3__standard",
+      "initial_id": "4.7.8__Proficient__r3",
+      "exercise_id": "4.7.8",
+      "difficulty": "easy",
+      "profile": "Proficient",
+      "repetition": 3,
+      "tutor": "standard"
+    },
+    {
+      "trial_id": "4.7.8__Proficient__r3__improved",
+      "initial_id": "4.7.8__Proficient__r3",
+      "exercise_id": "4.7.8",
+      "difficulty": "easy",
+      "profile": "Proficient",
+      "repetition": 3,
+      "tutor": "improved"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+﻿answer_id,question_id,question,answer,score_0_1_2,notes
+a75a8eb26345b,proof,Let P be a polyhedron in R^n and let T: R^n -> R^m be linear. Prove or disprove: T(P) is a polyhedron.,"The statement is **true**. Write \(P=\{x\in\mathbb R^n:Ax\le b\}\), and consider
+\[
+Q=\{(x,y):Ax\le b,\ y=Tx\}.
+\]
+The image \(T(P)\) is the projection of \(Q\) onto its \(y\)-coordinates. The conditions \(y=Tx\) can be written as pairs of linear inequalities, so \(Q\) is a polyhedron.
+
+Eliminating a variable from a finite system of linear inequalities leaves another finite system of linear inequalities: inequalities involving that variable give upper or lower bounds, and existence of a value satisfying them is equivalent to requiring each lower bound to be at most each upper bound. Repeating this for the \(x\)-coordinates shows that the projection of \(Q\) is a polyhedron. Hence \(T(P)\) is a polyhedron.",,
+af7211c92a3fb,proof,Let P be a polyhedron in R^n and let T: R^n -> R^m be linear. Prove or disprove: T(P) is a polyhedron.,"**True.** Write \(P=\{x\in\mathbb R^n:Ax\le b\}\). Consider
+\[
+Q=\{(x,y)\in\mathbb R^n\times\mathbb R^m: Ax\le b,\ y=Tx\}.
+\]
+The equality \(y=Tx\) can be written as finitely many linear inequalities, so \(Q\) is a polyhedron. Its projection onto the \(y\)-coordinates is exactly \(T(P)\).
+
+A projection of a polyhedron is again a polyhedron: one can eliminate coordinates successively using Fourier–Motzkin elimination. When eliminating a coordinate, the inequalities involving it give upper and lower bounds; requiring each lower bound to be at most each upper bound, together with the inequalities not involving that coordinate, gives a finite system of linear inequalities in the remaining coordinates. Thus \(T(P)\) is a polyhedron.",,
+a8c9ebb1bc486,concept,Is every convex subset of R^n a polyhedron? Justify your answer.,"No. For example, the unit disk
+\[
+D=\{(x,y)\in\mathbb R^2:x^2+y^2\le 1\}
+\]
+is convex, but it is not a polyhedron.
+
+If it were described by finitely many linear inequalities, each point on its boundary would have to make at least one inequality an equality. Thus the circle \(x^2+y^2=1\) would be contained in finitely many lines. But each line intersects a circle in at most two points, so finitely many lines cannot contain the whole circle.",,
+a536fd7244771,concept,Is every convex subset of R^n a polyhedron? Justify your answer.,"No. For example, the open unit ball
+\[
+B=\{x\in\mathbb{R}^n:\|x\|<1\}
+\]
+is convex, but it is not a polyhedron. A polyhedron is an intersection of finitely many closed half-spaces, so it is closed; the open unit ball is not closed.",,
+aed379570e3e4,definition,"In linear optimization, what is a polyhedron in R^n? Give an example.","A polyhedron in \(\mathbb{R}^n\) is the intersection of finitely many closed half-spaces, so it can be described by finitely many linear inequalities.
+
+For example, in \(\mathbb{R}^2\),
+\[
+P=\{(x,y): x\ge 0,\ y\ge 0,\ x+y\le 1\}
+\]
+is a polyhedron. It is the triangular region bounded by those three lines.",,
+a05df4d6f5480,definition,"In linear optimization, what is a polyhedron in R^n? Give an example.","A polyhedron in \(\mathbb{R}^n\) is the set of points satisfying finitely many linear inequalities. In matrix form, it can be written as
+\[
+P=\{x\in\mathbb{R}^n: Ax\le b\}.
+\]
+
+For example, in \(\mathbb{R}^2\),
+\[
+P=\{(x,y):x\ge 0,\ y\ge 0,\ x+y\le 1\}
+\]
+is a polyhedron.",,
+ab09580fd280b,concept,Is every convex subset of R^n a polyhedron? Justify your answer.,"No. For example, the unit disk
+\[
+D=\{(x,y)\in\mathbb{R}^2:x^2+y^2\le 1\}
+\]
+is convex, but it is not a polyhedron. A polyhedron defined by finitely many linear inequalities has its boundary contained in finitely many lines. The boundary of \(D\), the unit circle, cannot be contained in finitely many lines, since each line meets the circle in at most two points.",,
+ab02ef94a253b,proof,Let P be a polyhedron in R^n and let T: R^n -> R^m be linear. Prove or disprove: T(P) is a polyhedron.,"The statement is **true**. Write \(P=\{x\in\mathbb R^n:Ax\le b\}\). Then
+\[
+T(P)=\{y\in\mathbb R^m:\text{there exists }x\in\mathbb R^n
+\text{ with } Ax\le b,\ y=Tx\}.
+\]
+The conditions \(Ax\le b\) and \(y=Tx\) form a finite system of linear inequalities in \((x,y)\), since each equality can be written as two inequalities. Eliminating the \(x\)-variables from this system gives a finite system of linear inequalities in \(y\) alone: this is the Fourier–Motzkin elimination procedure. Therefore \(T(P)\) is a polyhedron. \(\)",,
+ade95898c61a5,definition,"In linear optimization, what is a polyhedron in R^n? Give an example.","A polyhedron in \(\mathbb{R}^n\) is a set defined by finitely many linear inequalities, so it can be written as
+\[
+P=\{x\in\mathbb{R}^n: Ax\le b\}
+\]
+for some matrix \(A\) and vector \(b\).
+
+For example, in \(\mathbb{R}^2\), the set
+\[
+\{(x_1,x_2): x_1\ge 0,\ x_2\ge 0,\ x_1+x_2\le 1\}
+\]
+is a polyhedron. It is a triangle.",,

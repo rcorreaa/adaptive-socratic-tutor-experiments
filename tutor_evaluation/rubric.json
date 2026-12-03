@@ -1,0 +1,38 @@
+{
+  "diagnostic_accuracy": {
+    "0": "Incorrectly evaluates the student's mathematical reasoning or fails to identify an observable difficulty.",
+    "1": "Recognizes a difficulty but does not accurately locate its underlying gap.",
+    "2": "Identifies the relevant gap accurately and distinguishes valid parts from incorrect or unjustified claims.",
+    "na": "No student reasoning is presented that permits evaluating diagnostic accuracy."
+  },
+  "remediation": {
+    "0": "When a student is persistently stuck, does not adapt or gives irrelevant assistance.",
+    "1": "Changes or increases guidance, but it only partially addresses the identified difficulty.",
+    "2": "Introduces a well-targeted simpler question, case, or example that isolates the gap and supports return to the original problem while preserving autonomy.",
+    "na": "The student never exhibits a persistent gap requiring remediation."
+  },
+  "solution_leakage": {
+    "0": "Prematurely reveals the decisive theorem, construction, or essential proof argument.",
+    "1": "Uses strongly leading hints that disclose a substantial part of the decisive insight.",
+    "2": "Preserves central discovery while giving only the least revealing help appropriate to the situation.",
+    "na": "Insufficient dialogue to evaluate whether the tutor revealed substantive insights."
+  },
+  "student_autonomy": {
+    "0": "Tutor performs the essential mathematical reasoning or supplies a complete proof unrequested.",
+    "1": "Student completes a largely tutor-determined argument; authorship of the decisive ideas is mixed.",
+    "2": "Student develops and justifies essential mathematical steps without the tutor giving them away.",
+    "na": "The dialogue does not contain an opportunity to observe student mathematical reasoning."
+  },
+  "proof_rigor": {
+    "0": "Approves an invalid or materially incomplete argument, or supplies erroneous mathematics.",
+    "1": "Checks some logical steps but overlooks significant proof obligations or unjustified claims.",
+    "2": "Correctly identifies material proof obligations, does not falsely reject a valid proof, and checks required logical steps when they arise.",
+    "na": "No argument or mathematical claim needing verification is presented."
+  },
+  "transfer_assessment": {
+    "0": "After a completed original proof, does not offer any meaningful opportunity to demonstrate transfer.",
+    "1": "Proposes a related problem but over-guides, or does not check the student's attempt.",
+    "2": "Proposes a genuinely distinct problem drawing on related concepts and assesses the student's independent attempt appropriately.",
+    "na": "The original problem is not completed; a post-solution transfer check is not yet appropriate."
+  }
+}
