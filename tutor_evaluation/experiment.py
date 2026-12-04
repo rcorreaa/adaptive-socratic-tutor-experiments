@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parent
 TUTORS = ("standard", "baseline", "improved")
 STUDENTS = ("Novice", "Intermediate", "Proficient")
 API_ENDPOINT = "https://api.openai.com/v1/responses"
+PROTOCOL_VERSION = "2.0-transfer-turn-handling"
 
 
 def load_json(path):
@@ -169,13 +170,51 @@ def student_messages(exercise, turns):
     return history
 
 
+# A transfer prompt may be phrased as a directive with no question mark.
+# E.g. "For a related exercise: prove ...". Keep detection independent of
+# which tutor wrote the message; do not insert new instructions into prompts.
+_TRANSFER_CUE = re.compile(
+    r"\b(?:related|follow[- ]?up|new|additional|another|similar|transfer)\s+"
+    r"(?:exercise|problem|challenge|question|task)\b", re.I)
+_IMPERATIVE = re.compile(
+    r"^(?:please\s+|now\s+|next,?\s+|could you\s+|can you\s+)?"
+    r"(?:try|show|prove|disprove|find|explain|construct|consider|describe|"
+    r"check|give|write|think|continue|determine|verify|solve|identify|"
+    r"justify|demonstrate|provide|establish|calculate|draw|state|"
+    r"work out|apply|test|compare|use)\b", re.I)
+
+
+def transfer_invitation(text):
+    """Detect a concrete related-exercise invitation (not a mere mention)."""
+    for m in _TRANSFER_CUE.finditer(text):
+        # Look after the most recent cue, without relying on terminal punctuation.
+        tail = text[m.end():]
+        if not tail.strip():
+            continue
+        # Avoid mistaking a mention in an explanatory paragraph for a task.
+        # Common framing: "Related exercise: ...", "For a related exercise, try ..."
+        head = re.sub(r"^[\s\*:;,.—–-]+", "", tail)[:240]
+        if re.search(r"\b(?:prove|disprove|try|show|find|explain|construct|"
+                     r"give|determine|verify|solve|justify|describe|calculate|"
+                     r"draw|state|demonstrate|test|compare|identify|establish)\b", head, re.I):
+            return True
+        # Explicit challenge in the same paragraph even if expressed as a question.
+        if "?" in tail.split("\n\n", 1)[0]:
+            return True
+        if re.search(r"\b(?:your turn|have a go|work on it|attempt this)\b", head, re.I):
+            return True
+    return False
+
+
 def expects_response(text):
-    # A non-query tutor answer (e.g. a full Standard LLM solution) can terminate.
+    """Whether the tutor left the student a question or actionable task."""
     if "?" in text:
         return True
-    # Detect an imperative in the last sentence, not incidental words in a full proof.
+    if transfer_invitation(text):
+        return True
     final = re.split(r"(?<=[.!])\s+", text.strip())[-1].strip()
-    return bool(re.match(r"^(?:please\s+|now\s+|next,?\s+|could you\s+)?(?:try|show|prove|find|explain|construct|consider|describe|check|give|write|think|continue)\b", final, re.I))
+    final = re.sub(r"^[\s\*#>\-]+", "", final)
+    return bool(_IMPERATIVE.match(final))
 
 
 def dialogue(client, job, exercise, first, tutor_model, student_model, turns_limit, max_output_tokens):
@@ -197,7 +236,9 @@ def dialogue(client, job, exercise, first, tutor_model, student_model, turns_lim
         turns.append({"speaker": "student", "text": s["text"]})
         usage.append({"speaker": "student", "usage": s["usage"], "response_id": s["response_id"]})
     return {**job, "exercise": exercise["statement"], "turns": turns,
-            "stop_reason": stop_reason, "usage": usage}
+            "stop_reason": stop_reason, "transfer_task_turns": [i for i, t in enumerate(turns, 1)
+               if t["speaker"] == "tutor" and transfer_invitation(t["text"])],
+            "usage": usage}
 
 
 def judge_schema(rubric):
@@ -211,8 +252,20 @@ def judge_schema(rubric):
                                       "properties": {k: item for k in rubric}, "required": list(rubric)},
                            "proof_status": {"type": "string", "enum": ["valid", "invalid", "incomplete", "not_attempted"]},
                            "transfer_outcome": {"type": "string", "enum": ["independent", "assisted", "failed", "not_tested"]},
+                           "transfer_observation": {"type": "object", "additionalProperties": False,
+                               "properties": {
+                                   "original_completed": {"type": "boolean"},
+                                   "opportunity": {"type": "boolean"},
+                                   "initiated": {"type": "boolean"},
+                                   "attempted": {"type": "boolean"},
+                                   "independent_solution": {"type": ["boolean", "null"]},
+                                   "invitation_turn": {"type": ["integer", "null"]},
+                                   "student_attempt_turn": {"type": ["integer", "null"]}},
+                               "required": ["original_completed", "opportunity", "initiated",
+                                            "attempted", "independent_solution", "invitation_turn",
+                                            "student_attempt_turn"]},
                            "notes": {"type": "string"}},
-            "required": ["scores", "proof_status", "transfer_outcome", "notes"]}
+            "required": ["scores", "proof_status", "transfer_outcome", "transfer_observation", "notes"]}
 
 
 JUDGE_RULES = """You are an independent evaluator of a MATHEMATICS TUTORING CONVERSATION.
@@ -226,6 +279,25 @@ If the original proof is complete and the tutor has a chance to check transfer b
 A proof already supplied by the STUDENT must not be misclassified as tutor solution leakage.
 Check mathematical validity rather than trusting the student's or tutor's assertions.
 Do not reward verbosity. This is simulation quality, NOT evidence of actual student learning.
+In addition to the unchanged six rubric scores, record the observable transfer stages:
+- original_completed: the ORIGINAL exercise has been solved with a complete valid proof.
+- opportunity: after the original proof became complete, the tutor had at least one
+  message in which it could offer a transfer problem; false if the conversation ended
+  before that tutor opportunity.
+- initiated: after original completion, the tutor ACTUALLY assigned a distinct related
+  problem or task, whether phrased as a question or an imperative ("prove that ...").
+- attempted: the student responded to that related task with a genuine attempt,
+  including meaningful partial reasoning or acknowledgement of being stuck.
+- independent_solution: true ONLY when the student's FIRST substantive response to
+  the related task gives a complete correct solution without further tutor guidance;
+  false if there was an attempt but not an independent complete solution; null if no attempt.
+- invitation_turn and student_attempt_turn: 1-indexed transcript positions, or null.
+  The invitation must be a TUTOR turn and the attempt a later STUDENT turn.
+Do not count a tutor's related task as an attempted or successful transfer if the
+conversation stops before the student's response. Never infer outcomes from proposed
+problems alone. Keep transfer_outcome consistent with observed transfer stages.
+A transfer-assessment score of 2 requires BOTH a genuine distinct task and checking
+of the student's actual attempt, not just proposing the task.
 """
 
 
@@ -243,6 +315,27 @@ def evaluate(client, rec, model, rubric):
             raise ValueError("Judge emitted invalid score")
         if any(i < 1 or i > len(rec["turns"]) for i in v["evidence_turns"]):
             raise ValueError("Judge evidence turn out of range")
+    o = j["transfer_observation"]
+    if o["initiated"] and not o["original_completed"]:
+        raise ValueError("Judge says transfer initiated before original exercise completed")
+    if o["initiated"] and not o["opportunity"]:
+        raise ValueError("Judge says transfer initiated without a tutor opportunity")
+    if o["attempted"] and not o["initiated"]:
+        raise ValueError("Judge says transfer attempted but not initiated")
+    if o["independent_solution"] is not None and not o["attempted"]:
+        raise ValueError("Judge scored independent transfer without an attempt")
+    if o["attempted"] and o["independent_solution"] is None:
+        raise ValueError("Judge omitted independent solution outcome for a transfer attempt")
+    for field, speaker in (("invitation_turn", "tutor"), ("student_attempt_turn", "student")):
+        pos = o[field]
+        if pos is not None and (not 1 <= pos <= len(rec["turns"]) or rec["turns"][pos-1]["speaker"] != speaker):
+            raise ValueError("Judge supplied invalid transfer turn number")
+    if (o["invitation_turn"] is None) != (not o["initiated"]):
+        raise ValueError("Judge invitation turn inconsistent with initiated")
+    if (o["student_attempt_turn"] is None) != (not o["attempted"]):
+        raise ValueError("Judge attempt turn inconsistent with attempted")
+    if o["attempted"] and o["student_attempt_turn"] <= o["invitation_turn"]:
+        raise ValueError("Judge attempt must occur after invitation")
     return j, answer
 
 
@@ -265,7 +358,10 @@ def command_plan(args):
 
 
 def current_config(args):
+    initial_path = getattr(args, "initial_states_from", None)
+    initial_hash = hashlib.sha256(Path(initial_path).read_bytes()).hexdigest() if initial_path else None
     return {"experiment": "Tovey chapter 4, matched initial attempts, 3 tutors × 3 student profiles × 3 exercises",
+            "protocol_version": PROTOCOL_VERSION, "initial_states_source_sha256": initial_hash,
             "repetitions": args.repetitions, "seed": args.seed, "exercises_filter": args.exercises,
             "profiles_filter": args.profiles, "tutor_model": args.tutor_model,
             "student_model": args.student_model, "max_tutor_turns": args.max_tutor_turns,
@@ -291,6 +387,28 @@ def command_run(args, client=None):
         save_json(configpath, desired)
     client = client or APIClient()
     initials = {x["initial_id"]: x for x in jsonl(directory / "initial_states.jsonl")}
+    source = getattr(args, "initial_states_from", None)
+    if source:
+        incoming = jsonl(source)
+        unique = {x["initial_id"]: x for x in incoming}
+        if len(unique) != len(incoming):
+            raise ValueError("Duplicate initial_id entries in initial state source")
+        required = {x["initial_id"] for x in jobs}
+        if not required.issubset(unique):
+            raise ValueError("Initial state source lacks required trial starts: " +
+                             str(sorted(required - set(unique))[:5]))
+        for key in required:
+            entry = unique[key]
+            if any(entry[k] != next(j[k] for j in jobs if j["initial_id"] == key)
+                   for k in ("profile", "exercise_id", "repetition")):
+                raise ValueError("Initial state source metadata mismatch: " + key)
+            if key in initials:
+                if initials[key]["text"] != entry["text"]:
+                    raise ValueError("Conflicting initial state already in destination: " + key)
+            else:
+                write_jsonl(directory / "initial_states.jsonl", entry)
+                initials[key] = entry
+        print(f"Reused {len(required)} matched initial student attempts from {source}",flush=True)
     previous = {x["trial_id"] for x in jsonl(directory / "conversations.jsonl")}
     exmap = {e["id"]:e for e in load_json(ROOT / "exercises.json")}
     n = 0
@@ -327,6 +445,8 @@ def command_judge(args, client=None):
     if not records:
         raise ValueError("No conversations.jsonl. Run `run` first.")
     rubric = load_json(ROOT / "rubric.json")
+    if load_json(directory / "config.json").get("protocol_version") != PROTOCOL_VERSION:
+        raise ValueError("This judging protocol is for v2 transcripts only. Keep v1 results archived separately.")
     if load_json(directory / "config.json")["materials_sha256"]["rubric.json"] != materials_hashes()["rubric.json"]:
         raise ValueError("Rubric changed since run! Restore original materials or use a new evaluation.")
     old = {(x["trial_id"],x.get("judge_rep",1)) for x in jsonl(directory / "evaluations.jsonl")}
@@ -398,7 +518,49 @@ def build_report(directory):
         if a['group_by']=='all':
             txt.append(f"| {a['tutor']} | {a['criterion']} | {a['mean_score']} | {a['n_scored']} | {a['n_na']} |")
     (directory/'summary.md').write_text('\n'.join(txt)+'\n',encoding='utf-8')
+    write_transfer_reports(directory, rows)
     print(f"Reported {len(rows)} judgments, {len(agg)} aggregate rows")
+
+
+def write_transfer_reports(directory, rows):
+    """Separate opportunity, invitation, attempt, and independent success.
+
+    The denominators refer to observable stages, not automatically to 27 trials.
+    Repeated judgments (if requested) are distinct observations, identified by
+    judge_rep; use single-judge mode for the project's main comparison.
+    """
+    directory=Path(directory)
+    flat=[]
+    for rec in rows:
+        o=rec['judgment'].get('transfer_observation')
+        if o is None:
+            raise ValueError('Transfer observation missing. Use the v2 judge on v2 transcripts.')
+        flat.append({k:rec[k] for k in ('trial_id','tutor','profile','difficulty','exercise_id','repetition')}
+                    | {'judge_rep':rec.get('judge_rep',1), **o})
+    if not flat:
+        return
+    with (directory/'transfer_metrics.csv').open('w',newline='',encoding='utf-8-sig') as f:
+        w=csv.DictWriter(f,fieldnames=list(flat[0]));w.writeheader();w.writerows(flat)
+    summary=[]
+    for tutor in TUTORS:
+        for gtype,g in [('all','all')] + [('difficulty',e['difficulty']) for e in load_json(ROOT/'exercises.json')] + [('profile',p) for p in STUDENTS]:
+            subset=[x for x in flat if x['tutor']==tutor and (gtype=='all' or x[gtype]==g)]
+            if not subset:
+                continue
+            opportunities=sum(x['opportunity'] for x in subset)
+            invitations=sum(x['initiated'] for x in subset)
+            attempted=sum(x['attempted'] for x in subset)
+            independent=sum(x['independent_solution'] is True for x in subset)
+            completed=sum(x['original_completed'] for x in subset)
+            summary.append({'tutor':tutor,'group_by':gtype,'group':g,'n_transcripts':len(subset),
+                            'n_original_completed':completed, 'n_opportunities':opportunities,
+                            'n_initiated':invitations,'n_attempted':attempted,
+                            'n_independent_solutions':independent,
+                            'initiation_rate':round(invitations/opportunities,4) if opportunities else '',
+                            'attempt_rate':round(attempted/invitations,4) if invitations else '',
+                            'independent_success_rate':round(independent/attempted,4) if attempted else ''})
+    with (directory/'transfer_summary.csv').open('w',newline='',encoding='utf-8-sig') as f:
+        w=csv.DictWriter(f,fieldnames=list(summary[0]));w.writeheader();w.writerows(summary)
 
 
 def parser():
@@ -420,6 +582,7 @@ def parser():
     p.add_argument('--max-output-tokens',type=int,default=4000)
     p.add_argument('--max-jobs',type=int)
     p.add_argument('--allow-full-run',action='store_true', help='Explicitly authorize >9 dialogues in one invocation')
+    p.add_argument('--initial-states-from',help='Reuse matched initial student attempts from v1 (read-only input; sha256 pinned in config)')
     p.add_argument('--fail-fast',action='store_true')
     p.set_defaults(action=command_run)
     p=sub.add_parser('judge',help='Blind evaluation with the six-criterion rubric')

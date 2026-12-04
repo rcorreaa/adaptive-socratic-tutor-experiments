@@ -1,0 +1,27 @@
+The following table reports mean scores from an independent
+LLM evaluator. Scores range from 0 to 2; unavailable criteria
+are excluded from the means rather than assigned zero.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{Criterion} & \textbf{Standard LLM} & \textbf{Baseline} & \textbf{Improved} \\
+\midrule
+Diagnostic accuracy & 2.00 & 2.00 & 2.00 \\
+Remediation & -- & 2.00 & 2.00 \\
+Solution leakage & 1.26 & 1.59 & 1.59 \\
+Student autonomy & 1.26 & 1.70 & 1.74 \\
+Proof rigor & 2.00 & 2.00 & 1.96 \\
+Transfer assessment & 0.00 & 0.00 & 1.81 \\
+\bottomrule
+\end{tabular}
+\caption{Observed mean tutor scores by criterion (0--2; N/A excluded).}
+\label{tab:overall-tutor-comparison}
+\end{table}
+
+
+% Evidence: 81 unique transcripts; 81 unique judged transcripts.
+% Do not claim that simulated-student outcomes establish real human learning gains.
+% Paste ONLY below the existing \subsection{Overall Comparison}.

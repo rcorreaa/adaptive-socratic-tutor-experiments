@@ -1,0 +1,23 @@
+{
+  "experiment": "Tovey chapter 4, matched initial attempts, 3 tutors × 3 student profiles × 3 exercises",
+  "repetitions": 3,
+  "seed": 42,
+  "exercises_filter": null,
+  "profiles_filter": null,
+  "tutor_model": "gpt-6-luna",
+  "student_model": "gpt-6-luna",
+  "max_tutor_turns": 8,
+  "max_output_tokens": 4000,
+  "materials_sha256": {
+    "tutor:standard": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tutor:baseline": "15c7391754f43068f7a5c3c8ebdf5ac79a1db20617fef5c4f7221c08b36c381e",
+    "tutor:improved": "f6fbbd69a18add981662ab3406be95b5c5cbc5eb78e7dae5cde232f85322cf6e",
+    "student:Novice": "a9ead2e4fae683a4688e59afe3a0d878a6c5e520e837f81cf698811f1e9ac1e0",
+    "student:Intermediate": "365dc08c7995e138ae4d08c18144d6e79229a165cd32575f62bcc8c6c68f6eb9",
+    "student:Proficient": "6b773b694cc05e46b52d1c698f1d591f0e9f55e5e117489669e630ac0d53b475",
+    "exercises.json": "124f9f51a34f6eb4cec9656ae44593c9f11be566f6a76d85ae14b22e5fbb93cc",
+    "rubric.json": "da53f50214a663a39df7f7dd56000485e3d796935c2bd02e4a6c1a8ebbf1d7bd"
+  },
+  "first_message_policy": "One V4 student attempt is shared among the three tutor conditions for matched profile/exercise/repetition",
+  "student_prompt_policy": "V4 mathematical boundaries preserved; minimal assessment→tutoring wording adaptation. Compare prompts/students/*_v4_assessment.txt and *_improved_tutoring.txt."
+}
