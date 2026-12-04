@@ -16,7 +16,7 @@ The **completed initial tutor experiment (v1)** is archived unmodified in
 `tutor_evaluation/archive/full_81_v1/` (81 conversations, 27 shared initial
 student messages, 81 judge evaluations, summaries). Version 2 corrects a
 confirmed stopping bug and adds explicit assessment of transfer stages.
-**No v2 OpenAI API run has been performed in preparing this repository.**
+**The completed v2 run has now been added as a frozen, separately archived dataset.**
 
 ## Folder structure
 
@@ -32,7 +32,8 @@ tutor_evaluation/
   rubric.json                  # the unchanged six-criterion, 0-2/N/A rubric
   prompts/students/            # identical assessment + tutoring student texts to v1
   prompts/tutors/              # identical baseline/improved texts to v1
-  archive/full_81_v1/          # preserved user-uploaded run results
+  archive/full_81_v1/          # preserved v1 run results
+  archive/full_81_v2/          # completed v2 run, scores and transfer metrics
   tests/test_experiment.py     # 9 offline regression/unit tests
   runs/                        # future v2 outputs (Git-ignored)
 ```
@@ -167,6 +168,35 @@ gh auth login
 gh repo create adaptive-socratic-tutor-experiments --private --source . --remote origin --push
 ```
 
-No GitHub remote has been created by this ZIP. v1/v2 are **separate** runs
+No GitHub remote has been created by this ZIP. Both completed v1 and v2
+runs are stored in `tutor_evaluation/archive/`; future working outputs under
+`runs/` are intentionally ignored by Git. v1/v2 are **separate** runs
 and should not be pooled as if independent samples, particularly since they
 reuse the same initial messages.
+
+## Completed v2 results and report
+
+A frozen copy of the completed 81-dialogue v2 experiment is included at
+`tutor_evaluation/archive/full_81_v2/` (config, transcripts, 81 evaluations, 27 shared
+initial attempts, scores, summaries and transfer data). The full Section 4.5
+Overall Comparison with four tables is in `docs/overall_comparison_section4_v2.tex`.
+
+For all completed experiments, avoid conflating LLM-evaluator scores with
+measured human learning outcomes. Inspect transcripts for mathematical validity
+and note that two novice transfer cases ended without an attempted answer.
+
+## Publish to GitHub (private recommended)
+
+Create a **new empty private** repository on GitHub named
+`adaptive-socratic-tutor-experiments`; do **not** pre-create a README, .gitignore,
+or license. Then, from the root folder on Windows PowerShell:
+
+```powershell
+git status
+git remote add origin https://github.com/rcorreaa/adaptive-socratic-tutor-experiments.git
+git push -u origin main
+```
+
+If the `origin` remote already exists, use `git remote -v` to check it instead of
+adding it twice. If prompted, use a GitHub browser login or credential manager;
+do not embed an API token or password in the remote URL.

@@ -1,0 +1,170 @@
+\subsection{Overall Comparison}
+
+We evaluated the Standard LLM, Baseline Socratic Tutor, and Improved
+Socratic Tutor on three exercises, three simulated student profiles,
+and three repetitions per profile--exercise combination. This resulted
+in 81 conversations, with 27 per tutor. For each combination, the
+three tutors received the same initial student attempt. An LLM
+evaluator assigned scores from 0 to 2 using the six criteria in
+Section~3.4. We report means over applicable observations, excluding
+N/A scores.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Criterion} & \textbf{Standard} & \textbf{Baseline} & \textbf{Improved} \\
+\midrule
+Diagnostic accuracy & 2.00 & 1.96 & 2.00 \\
+Remediation & N/A & 2.00 & 2.00 \\
+Solution leakage & 1.26 & 1.59 & 1.48 \\
+Student autonomy & 1.26 & 1.70 & 1.63 \\
+Proof rigor & 2.00 & 1.96 & 2.00 \\
+Transfer assessment & 0.00 & 0.07 & 1.93 \\
+\bottomrule
+\end{tabular}
+\caption{Mean evaluator scores (0--2) across 27 conversations per
+tutor. Remediation was applicable in only two Baseline and five
+Improved conversations, and in none of the Standard conversations.}
+\label{tab:overall-tutor-scores}
+\end{table}
+
+Table~\ref{tab:overall-tutor-scores} shows that both Socratic tutors
+outperformed the Standard LLM on solution leakage and student
+autonomy. The Baseline scored slightly higher than the Improved Tutor
+on both criteria (1.59 versus 1.48, and 1.70 versus 1.63,
+respectively). Diagnostic accuracy and proof rigor were close to the
+maximum for all three tutors, providing little discrimination. The
+few applicable remediation observations do not support a meaningful
+comparison on that criterion.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+\textbf{Student profile} & \textbf{Tutor} &
+\textbf{Leakage} & \textbf{Autonomy} & \textbf{Transfer} \\
+\midrule
+Novice & Standard & 0.67 & 0.67 & 0.00 \\
+       & Baseline & 1.33 & 1.56 & 0.00 \\
+       & Improved & 1.22 & 1.56 & 1.78 \\
+\addlinespace[3pt]
+Intermediate & Standard & 1.11 & 1.11 & 0.00 \\
+             & Baseline & 1.44 & 1.56 & 0.00 \\
+             & Improved & 1.22 & 1.33 & 2.00 \\
+\addlinespace[3pt]
+Proficient & Standard & 2.00 & 2.00 & 0.00 \\
+           & Baseline & 2.00 & 2.00 & 0.22 \\
+           & Improved & 2.00 & 2.00 & 2.00 \\
+\bottomrule
+\end{tabular}
+\caption{Mean scores by simulated student profile (nine conversations
+per tutor and profile). Higher leakage scores indicate less premature
+solution disclosure. The displayed criteria are those that most
+clearly differentiated the tutoring approaches.}
+\label{tab:tutor-scores-by-profile}
+\end{table}
+
+The profile-level results in Table~\ref{tab:tutor-scores-by-profile}
+show that the largest differences in autonomy and solution leakage
+occurred for Novice and Intermediate students. For Novice students,
+both Socratic tutors received an autonomy score of 1.56, compared
+with 0.67 for the Standard LLM. For Intermediate students, the
+Baseline scored higher than the Improved Tutor on both autonomy
+(1.56 versus 1.33) and leakage (1.44 versus 1.22). All three tutors
+received the maximum scores for autonomy and leakage with Proficient
+students, suggesting a ceiling effect when students begin with
+substantially complete arguments.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Observed transfer behavior} & \textbf{Standard} &
+\textbf{Baseline} & \textbf{Improved} \\
+\midrule
+Related exercise proposed & 0/27 & 1/27 & 27/27 \\
+Student attempted exercise & 0/27 & 1/27 & 25/27 \\
+Independent solution recorded & 0/27 & 1/27 & 25/27 \\
+\bottomrule
+\end{tabular}
+\caption{Transfer-assessment stages recorded across the 27
+conversations per tutor. Independent solutions are classifications
+from simulated student dialogues, not measurements of human learning.}
+\label{tab:tutor-transfer-stages}
+\end{table}
+
+
+Table~\ref{tab:transfer-by-profile} further breaks down these stages by
+student profile.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+\textbf{Student profile} & \textbf{Tutor} &
+\textbf{Related exercise} & \textbf{Student} &
+\textbf{Independent} \\
+& & \textbf{proposed} & \textbf{attempted} &
+\textbf{solution recorded} \\
+\midrule
+Novice & Standard & 0/9 & 0/9 & 0/9 \\
+       & Baseline & 0/9 & 0/9 & 0/9 \\
+       & Improved & 9/9 & 7/9 & 7/9 \\
+\addlinespace[3pt]
+Intermediate & Standard & 0/9 & 0/9 & 0/9 \\
+             & Baseline & 0/9 & 0/9 & 0/9 \\
+             & Improved & 9/9 & 9/9 & 9/9 \\
+\addlinespace[3pt]
+Proficient & Standard & 0/9 & 0/9 & 0/9 \\
+           & Baseline & 1/9 & 1/9 & 1/9 \\
+           & Improved & 9/9 & 9/9 & 9/9 \\
+\bottomrule
+\end{tabular}
+\caption{Transfer-assessment stages by simulated student profile
+(nine conversations per tutor--profile combination). Independent
+solutions are classifications from simulated dialogues, not evidence
+of learning gains.}
+\label{tab:transfer-by-profile}
+\end{table}
+
+The strongest distinction was in transfer assessment
+(Table~\ref{tab:tutor-transfer-stages}). The Improved Tutor proposed
+a related exercise in all 27 conversations; students attempted 25
+and were classified as providing independent solutions in those 25.
+As detailed in Table~\ref{tab:transfer-by-profile}, seven of nine
+Novice conversations reached an independent attempt, compared with
+all nine Intermediate and all nine Proficient conversations. Both
+incomplete transfer assessments occurred with Novice students. The
+Baseline initiated a transfer check in one Proficient conversation,
+while the Standard LLM initiated none. These findings demonstrate
+more frequent transfer assessment under the Improved prompt. Because
+that prompt explicitly requests such checks, this result primarily
+measures adherence to the intended tutoring procedure, rather than
+independently establishing that it produces greater learning.
+
+The results have several limitations. Two Improved Tutor conversations
+ended after a transfer exercise was proposed but before the student
+could respond. Conversation lengths also differed: the Standard LLM
+averaged 1.00 tutor turn, the Baseline 2.04, and the Improved Tutor
+6.81. The additional opportunities to interact may affect the
+comparison, particularly for transfer assessment. Furthermore,
+performance was measured using LLM-simulated students and an LLM
+evaluator, not human learning outcomes. Several initial attempts,
+including those of Novice students on the Difficult exercise, already
+contained complete proofs, limiting opportunities to observe
+scaffolding or remediation. The results therefore support conclusions
+about the observed tutoring behavior under this experimental protocol,
+not claims of improved student learning.
